@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="27.12 21:14";window.__kayit=null</script>
+<script>window.__web="27.12 21:33";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -9158,6 +9158,71 @@ const ky2Zr=()=>mkMesh('ky2zr',b=>{b.c(0x4a2a14,MAT.PAINT);b.tube([0,1.58,-.13],
 {const t0=koyO.tick;koyO.tick=function(dt){ky2Tik(dt);return t0.call(this,dt)}}
 {const d0=koyO.draw;koyO.draw=function(c){d0.call(this,c);ky2Ciz(c)}}
 
+</script><script>/* koy3.js */
+// ---------- Köy 3: köy evinin içi (yat, yemek yap, otur, televizyon) ve bakkaldan ev alışverişi ----------
+'use strict';
+// eşya: ad, fiyat, açıklama
+const KYE={erzak:['Erzak kolisi',150,'Dört öğün yemek çıkar.'],hali:['El dokuması halı',900,'Odanın ortasına serilir.'],perde:['Perde',400,'Pencereye takılır.'],cicek:['Saksı çiçeği',120,'Sofranın üstüne.'],avize:['Avize',650,'Tavana asılır.'],koltuk:['Koltuk takımı',3200,'Sedirin yerine gelir.'],tv:['Televizyon',4500,'Sandığın üstüne kurulur.'],buzdolabi:['Buzdolabı',5200,'Mutfağa gelir; erzak sekiz öğüne çıkar.']};
+const kyEs=()=>{const k=kyG();return k.esya||(k.esya={})};
+CRLK.koyev=['kyebu_',0xe3ae88,0x7a4a5e,0x3a3a40,0xb8b6b2];CRN.koyev=['Ayşe Nine',0];
+ODA.koyev={W:4.2,D:3.4,H:2.8,fl:0xb89468,fp:0x8a6a44,wl:0xefe6d6,w2:0xd8c8a8,tr:0x8a6a44,
+ col:[[-4.2,-3.4,-.95,-2.7],[2.15,-3.4,4.2,-1.2],[-4.2,-.9,-3.2,2.5],[3.55,-.15,4.2,1.35],[-1.2,-.05,-.1,1.05]],np:[-2.5,-2.15,PI],seat:[[-.65,1.45,PI],[.3,.5,-PI/2]],
+ fn(b){const{W,D}=this;
+  // ön duvar: dükkân vitrini yerine ev duvarı, ahşap kapı ve küçük pencere
+  b.c(0xd8c8a8,MAT.MATTE).box(0,.51,D-.04,W*2,1.02,.06);b.c(0xefe6d6,MAT.MATTE).box(0,1.91,D-.04,W*2,1.78,.06);b.c(0x8a6a44,MAT.MATTE).box(0,1.04,D-.075,W*2,.06,.02);b.c(0x7a4a2a,MAT.MATTE).box(0,1.03,D-.085,.98,2.06,.05);b.c(0x5a341c,MAT.MATTE);for(const y of[.55,1.5])b.box(0,y,D-.115,.7,.7,.02);b.c(0xc8a438,MAT.METAL).cyl(.36,1.02,D-.14,.03,.03,8);for(const x of[-2.5,2.5]){b.c(0x6a4a30,MAT.MATTE).box(x,1.6,D-.08,1.2,.95,.04);b.c(0xcfe8f4,MAT.EMI).box(x,1.6,D-.105,1.04,.8,.02);b.c(0x6a4a30,MAT.MATTE).box(x,1.6,D-.12,.04,.8,.02)}
+  // mutfak tezgâhı, ocak, eviye, raf
+  b.c(0x8a6a44,MAT.MATTE).box(-2.6,.44,-3.05,3.1,.88,.62);b.c(0xd8d2c4,MAT.MATTE).box(-2.6,.9,-3.05,3.2,.05,.68);b.c(0x2a2d30,MAT.METAL).box(-3.3,.94,-3.05,.62,.04,.5);for(const[x,z]of[[-3.45,-3.17],[-3.15,-3.17],[-3.45,-2.93],[-3.15,-2.93]])b.cyl(x,.96,z,.085,.012,10);b.c(0xb9c0c4,MAT.METAL).box(-1.75,.93,-3.05,.6,.02,.44);b.tube([-1.75,.93,-3.3],[-1.75,1.18,-3.3],.014,6);b.tube([-1.75,1.18,-3.3],[-1.75,1.16,-3.14],.014,6);
+  b.c(0x8a6a44,MAT.MATTE).box(-2.6,1.75,-3.3,3.1,.04,.22);for(let i=0;i<6;i++){b.c([0xc4161c,0x2f6da8,0xe0b41a,0x3a8a4a,0xd8d2c4,0x8a4a2a][i],MAT.PAINT).cyl(-3.9+i*.5,1.77,-3.3,.07,.16+(i%2)*.06,10)}b.c(0x7a4a2a,MAT.METAL).cyl(-3.3,.985,-2.95,.13,.09,12);
+  // pencere (arka duvar), duvarda saat ve çerçeve
+  b.c(0x6a4a30,MAT.MATTE).box(.6,1.55,-3.37,1.5,1.1,.06);b.c(0xbfe0f0,MAT.EMI).box(.6,1.55,-3.34,1.34,.94,.02);b.c(0x6a4a30,MAT.MATTE).box(.6,1.55,-3.32,.05,.94,.03);b.box(.6,1.55,-3.32,1.34,.05,.03);
+  b.c(0x3a2a1c,MAT.MATTE).cyl(-.55,2.0,-3.36,.16,.03,14);cerc(b,W-.03,1.75,-.6,[-1,0],.6,.45,0x8fa6b4);cerc(b,-W+.03,1.9,.8,[1,0],.7,.5,0xc8a878);
+  // karyola: başlık, şilte, yorgan, yastık
+  b.c(0x6a4a30,MAT.MATTE).box(3.2,.22,-2.3,1.9,.24,2.1);b.box(3.2,.62,-3.3,1.9,.9,.08);b.c(0xf0ece2,MAT.FAB).rbox(3.2,.45,-2.3,1.8,.2,2.0,.06);b.c(0xa83a4a,MAT.FAB).rbox(3.2,.56,-1.95,1.84,.1,1.3,.04);b.c(0xf6f4ee,MAT.FAB).rbox(3.2,.6,-3.0,1.1,.14,.42,.06);
+  // sofra: masa ve iki tabure
+  masaM(b,-.65,.5,.5);for(const[x,z]of[[-.65,1.45],[.3,.5]]){b.c(0x7c4c2c,MAT.MATTE).cyl(x,.42,z,.2,.05,12);for(let i=0;i<3;i++){const a=i*2.09;b.tube([x+Math.cos(a)*.15,0,z+Math.sin(a)*.15],[x+Math.cos(a)*.09,.42,z+Math.sin(a)*.09],.018,6)}}
+  // sandık (televizyon gelince altlık olur), soba
+  b.c(0x7a4a2a,MAT.MATTE).rbox(3.88,.3,.6,.6,.6,1.4,.03);b.c(0xc8a438,MAT.METAL);for(const z of[.1,1.1])b.box(3.57,.3,z,.02,.5,.05);
+  b.c(0x2a2d30,MAT.METAL).cyl(1.6,0,-2.9,.26,.7,14);b.cyl(1.6,.7,-2.9,.3,.04,14);b.tube([1.6,.74,-2.9],[1.6,2.3,-2.9],.07,8);b.tube([1.6,2.3,-2.9],[1.6,2.3,-3.38],.07,8);b.c(0xff7a24,MAT.EMI).box(1.6,.3,-2.635,.14,.1,.02)},
+ dyn(){const e=kyEs(),D=(m,x,z,ya=0,y=0)=>dynP(m,M4.trs(KB[0]+x,y,KB[2]+z,ya),{noSh:1});
+  D(e.koltuk?ky3M.koltuk():ky3M.sedir(),-3.72,.8);if(e.hali)D(ky3M.hali(),.2,.6);if(e.perde)D(ky3M.perde(),.6,-3.3);if(e.cicek)D(ky3M.cicek(),-.65,.5,0,.76);if(e.avize)D(ky3M.avize(),0,.2,0,2.8);if(e.tv){D(ky3M.tv(),3.86,.6,0,.6);if(KY3.tv>0)glow(KB[0]+3.6,1.0,KB[2]+.6,.5,.5,.7,1)}if(e.buzdolabi)D(ky3M.buz(),-.55,-3.02)}};
+const ky3M={sedir:()=>mkMesh('ky3sedir',b=>{b.c(0x7a5a3a,MAT.MATTE).box(0,.2,0,.9,.4,3.2);b.c(0x8a3a4a,MAT.FAB).rbox(0,.47,0,.9,.14,3.2,.04);for(let i=0;i<4;i++)b.c([0xc8a438,0x3a6a8a,0xa83a4a,0x4a7a4a][i],MAT.FAB).rbox(-.3,.72,-1.2+i*.8,.2,.4,.6,.06)}),
+ koltuk:()=>mkMesh('ky3koltuk',b=>{b.c(0x4a5a6a,MAT.FAB).rbox(.02,.24,0,.92,.44,3.0,.08);b.rbox(-.34,.62,0,.26,.6,3.0,.08);for(const s of[-1,1])b.rbox(.02,.46,s*1.52,.92,.5,.2,.07);b.c(0x6a7a8a,MAT.FAB);for(let i=0;i<3;i++)b.rbox(.1,.5,-1+i*1,.7,.12,.92,.05);b.c(0xd8a43a,MAT.FAB);for(const s of[-1,1])b.rbox(-.12,.72,s*.95,.16,.34,.36,.06)}),
+ hali:()=>mkMesh('ky3hali',b=>{b.c(0x8a2a2a,MAT.FAB).box(0,.008,0,3.3,.012,2.3,'Y');b.c(0xe8d8a8,MAT.FAB).box(0,.012,0,2.9,.012,1.9,'Y');b.c(0x8a2a2a,MAT.FAB).box(0,.016,0,2.5,.012,1.5,'Y');b.c(0x1b3a5a,MAT.FAB);for(let i=0;i<5;i++)b.box(-1+i*.5,.02,0,.24,.012,.9,'Y');b.c(0xe8d8a8,MAT.FAB);for(let i=0;i<5;i++)b.box(-1+i*.5,.024,0,.1,.012,.4,'Y')}),
+ perde:()=>mkMesh('ky3perde',b=>{b.c(0x6a4a30,MAT.MATTE).tube([-.95,.86+1.3,0],[.95,.86+1.3,0],.018,6);for(const s of[-1,1])for(let i=0;i<5;i++)b.c(i%2?0xf2ead8:0xe2d6bc,MAT.FAB).box(s*(.52+i*.085),1.55,.02+(i%2)*.012,.09,1.24,.02)}),
+ cicek:()=>mkMesh('ky3cicek',b=>{b.c(0xb06a50,MAT.MATTE).cyl(0,0,0,.07,.1,10,.09);b.c(0x3f7a3a,MAT.MATTE);for(let i=0;i<5;i++){const a=i*1.26;b.tube([0,.1,0],[Math.cos(a)*.08,.26,Math.sin(a)*.08],.008,5)}for(let i=0;i<5;i++){const a=i*1.26;b.c([0xe0486a,0xf2c230,0xe0486a,0xf4f4f0,0xf2c230][i],MAT.MATTE).sph(Math.cos(a)*.08,.28,Math.sin(a)*.08,.03,.03,.03,7,5)}}),
+ avize:()=>mkMesh('ky3avize',b=>{b.c(0xb08a3a,MAT.METAL).tube([0,0,0],[0,-.42,0],.012,6);for(let i=0;i<4;i++){const a=i*PI/2;b.tube([0,-.42,0],[Math.cos(a)*.3,-.5,Math.sin(a)*.3],.012,6);b.c(0xfff0c8,MAT.EMI).sph(Math.cos(a)*.3,-.56,Math.sin(a)*.3,.06,.07,.06,9,7);b.c(0xb08a3a,MAT.METAL)}}),
+ tv:()=>mkMesh('ky3tv',b=>{b.c(0x15171a,MAT.PLA).rbox(0,.34,0,.06,.56,.98,.015);b.box(.04,.03,0,.2,.04,.4);b.c(0x1c2a3a,MAT.EMI).box(-.034,.34,0,.01,.5,.9)}),
+ buz:()=>mkMesh('ky3buz',b=>{b.c(0xe8ecee,MAT.PAINT).rbox(0,.9,0,.68,1.8,.64,.03);b.c(0xb9c0c4,MAT.METAL).box(0,1.22,.325,.66,.012,.01);for(const y of[.75,1.5])b.box(.26,y,.335,.03,.34,.02)})};
+const KY3={tv:0};
+// eve giriş ve çıkış
+function ky3Gir(){koyO.end();Snd.door&&Snd.door(1);fadeGo(()=>{CR.k='koyev';CR.u=null;CR.nm='';ozStart(icO)})}
+function ky3Cik(){Snd.door&&Snd.door(1);fadeGo(()=>{icO.end();ozStart(koyO);KYky.x=0;KYky.z=-3.3;KYky.ya=PI;cam.yaw=PI})}
+function ky3Yemek(){const k=kyG(),e=kyEs(),st=k.st,L=[],ye=(ad,en,fn)=>()=>{fn();G.en=clamp(G.en+en,0,100);Snd.munch&&Snd.munch();addXP(2);save();toast(`${ad} Enerji +${en}`,'ok',1)};
+ if((st.yumurta||0)>=2&&((st.domates||0)>=1||(st.biber||0)>=1))L.push(['Menemen (2 yumurta, domates ya da biber)',ye('Menemen ekmek banmalık oldu.',36,()=>{st.yumurta-=2;st.domates>=1?st.domates--:st.biber--})]);
+ if((st.yumurta||0)>=2)L.push(['Sahanda yumurta (2 yumurta)',ye('Tereyağında sahanda yumurta.',24,()=>{st.yumurta-=2})]);if((st.sut||0)>=1)L.push(['Bir bardak süt (1 litre)',ye('Ilık süt iyi geldi.',10,()=>{st.sut--})]);if(e.erzak>0)L.push([`Erzaktan yemek (${e.erzak} öğün kaldı)`,ye('Nine sofrayı kurdu, karnın doydu.',28,()=>{e.erzak--})]);
+ showCard('Mutfak',L.length?'Ne pişirelim?':'Dolap boş. Kümesten yumurta, ahırdan süt getir ya da şehirdeki bakkaldan erzak al.',[...L,['Kapat',()=>{}]],30)}
+{const a0=icO.act;icO.act=function(){const C=CR;if(C.k!=='koyev')return a0.call(this);const o=ODA.koyev,e=kyEs(),d=(x,z)=>Math.hypot(C.x-x,C.z-z);if(C.m!=='gez'||C.ye>0||!$('card').hidden)return null;if(C.sit)return['Kalk',()=>{C.sit=null;crFree()}];
+ if(C.z>o.D-1.15&&Math.abs(C.x)<1)return['Dışarı çık',ky3Cik];
+ if(d(o.np[0],o.np[1])<1.5)return['Ayşe Nine ile konuş',()=>{C.kp=.8;Snd.talk&&Snd.talk(210);showCard('Ayşe Nine',pick(['Hoş geldin yavrum. Aç mısın, bir şeyler pişireyim mi?','Şehirden gelirken bakkaldan erzak al, dolap boş kalmasın.','Dedenin köşesi burasıydı. Sen geldin ya, ev şenlendi.','Yumurtaları bugün topladın mı? Tavuklar seni tanıdı artık.']),[['Ne pişirelim?',()=>ky3Yemek()],['Sağ ol nine',()=>{}]],20)}];
+ if(d(-2.6,-2.3)<1.3)return['Yemek yap',ky3Yemek];
+ if(d(2.2,-1.9)<1.25||d(3.2,-.75)<1.1)return['Sabaha kadar uyu',()=>fadeGo(()=>{skipTo(6.5);G.en=100;kyHep();addXP(6);save(true);toast('Günaydın! Horoz öttü, saat 06:30.','',1);Snd.horoz&&Snd.horoz()})];
+ if(e.tv&&d(3.1,.6)<1.5)return[KY3.tv>0?'Televizyonu kapat':'Televizyon izle',()=>{if(KY3.tv>0){KY3.tv=0;return}KY3.tv=8;T.hour=(T.hour+.5)%24;G.en=clamp(G.en+6,0,100);Snd.click();toast('Yarım saat televizyon izledin. Enerji +6','ok',1)}];
+ if(d(-2.9,.8)<1.25)return['Otur',()=>{C.sit={x:-3.55,z:.8,ya:-PI/2,y:e.koltuk?.52:.5};C.x=-3.55;C.z=.8}];
+ for(const s of o.seat)if(d(s[0],s[1])<.9)return['Otur',()=>{C.sit={x:s[0],z:s[1],ya:s[2],y:.46};C.x=s[0];C.z=s[1]}];return null}}
+{const t0=icO.tick;icO.tick=function(dt){if(KY3.tv>0)KY3.tv-=dt;return t0.call(this,dt)}}
+// köyde kapının önünde: içeri gir
+{const a0=kyAct;kyAct=function(){const r=a0();const y=KYky.yk;if(r&&y&&y.t==='e'&&r[0]==='Eve bak')return['Eve gir',ky3Gir];return r}}
+// evi ve arsayı geliştirme, hayvan alma, çalışan tutma: kapının sağındaki ev defteri panosunda
+{const y0=kyYak;kyYak=function(){const b=y0(),x=KYky.x,z=KYky.z;if((!b||b.t==='e')&&Math.hypot(x-2.6,z+4.3)<1.25)return{t:'ev2',x:2.6,z:-4.7};return b}}
+{const a1=kyAct;kyAct=function(){const r=a1();if(r)return r;if(KYky.a||KYky.sec||KYky.otr||typeof fdOn!=='undefined'&&fdOn)return null;const y=KYky.yk;return y&&y.t==='ev2'?['Evi ve arsayı geliştir',()=>kyEv()]:null}}
+// bakkal: ev için alışveriş
+function ky3Mkt(s=0){const e=kyEs(),L=Object.keys(KYE).filter(k=>k==='erzak'?(e.erzak||0)<(e.buzdolabi?8:4):!e[k]),n=L.length;if(!n)return crSay('Evin her şeyi tamam, maşallah.');const P=L.slice(s,s+3),al=k=>()=>crAl('Ev eşyası',KYE[k][1],()=>{if(k==='erzak')e.erzak=e.buzdolabi?8:4;else e[k]=1;save()},`${KYE[k][0]} köy evine gönderildi. ${KYE[k][2]}`);
+ showCard(CRN.mar[0],'Köy evine ne lazım? Kamyonetle kapına kadar yollarım.',[...P.map(k=>[`${KYE[k][0]}: ${TL(KYE[k][1])}`,al(k)]),...(n>3?[['Başka ne var?',()=>ky3Mkt(s+3>=n?0:s+3)]]:[]),['Kolay gelsin',()=>{}]],30)}
+{const m0=CRT.mar;CRT.mar=()=>[['Ev için alışveriş',()=>ky3Mkt()],...m0()]}
+const ky3Pano=()=>mkMesh('ky3pano',b=>{b.c(0x6a4a30,MAT.MATTE).box(0,1.45,0,.7,.9,.05);b.c(0xf2ead8,MAT.MATTE).box(-.12,1.55,.03,.3,.4,.01);b.box(.2,1.4,.03,.2,.28,.01);b.c(0xc4161c,MAT.PAINT).box(-.12,1.78,.035,.04,.04,.01);b.c(0xb08a3a,MAT.METAL).cyl(.22,1.72,.03,.035,.02,8)});
+{const d0=koyO.draw;koyO.draw=function(c){d0.call(this,c);dynP(ky3Pano(),M4.trs(KYX+2.6,0,KYZ-4.56))}}
+{const s0=icO.start;icO.start=function(){s0.call(this);if(CR.k==='koyev'&&!kyG().ic1){kyG().ic1=1;toast('Evindesin. Mutfakta yemek yap, karyolada uyu. Eşyayı şehirdeki bakkaldan alırsın.','',1)}}}
+
 </script><script>/* anamenu.js */
 // ---------- Ana menü: yeni garaj salonu, oyuncunun kendisi, profil, görev, alt menü ----------
 'use strict';
@@ -9666,7 +9731,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='49',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='50',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -12873,6 +12938,21 @@ function grjUI(){let e=$('grj');if(!e){e=document.createElement('div');e.id='grj
 // garajın duvarında o garajın tabelası (yalnız kapalı garaj sahnesinde)
 const grjTab=k=>mkMesh('grjt'+k,b=>{const q=GRJ.find(q=>q[0]===k);at2('grjt'+k,q[2],'#111417',q[3],512,80);b.c(0x0c0e10,MAT.PAINT).box(0,0,.035,4.86,.84,.05);b.sign('grjt'+k,0,0,-.005,4.6,.72,'z',1)});
 {const h0=hubScene;hubScene=function(c){h0(c);if(typeof AM!=='undefined'&&AM.on||G.step!=='ok'||HB.pv||!G.fleet.length||typeof MNSH==='undefined'||!MNSH[MN.sh]||MNSH[MN.sh].dis)return;const H=[7.2,7.8,8.4][G.lvlG-1]||7.2;S.dyn.push({mesh:grjTab(grjK()),m:M4.trs(HB.x+4.7,H-2.37,HB.z+18.8),noSh:1,glow:.9});S.dyn.push({mesh:grjTab(grjK()),m:M4.trs(HB.x-23.8,H-2.37,HB.z-4,-PI/2),noSh:1,glow:.9})}}
+
+</script><script>/* turkiye.js */
+// ---------- Türkiye haritası: bütün şehirler tek haritada. Açılan şehir parlar, şubelere yol çizilir; dokununca o şehrin kartına iner ----------
+'use strict';
+const TRS=[[26,41.3],[26.4,41.7],[27.4,42.1],[28,41.9],[29.1,41.2],[30.3,41.2],[31.4,41.4],[32.3,41.8],[33.3,42],[35,42.1],[36,41.5],[37,41.1],[38.4,40.95],[39.7,41],[41,41.4],[41.5,41.5],[42.6,41.6],[43.5,41.1],[43.7,40.1],[44.8,39.7],[44.3,39.4],[44.5,38.3],[44.2,37.9],[44.6,37.2],[43.9,37.2],[42.4,37.1],[41.2,37.1],[40,36.8],[38.8,36.7],[37.1,36.65],[36.7,36.2],[36.2,35.85],[35.9,36.3],[36.2,36.7],[35.6,36.6],[34.6,36.8],[33.6,36.15],[32.6,36.1],[31,36.85],[30.5,36.3],[29.1,36.5],[28.3,36.8],[27.4,36.7],[27.3,37],[27.2,37.7],[26.3,38.3],[26.9,38.45],[26.8,39],[26.1,39.5],[26.2,40],[26.7,40.4],[26.2,40.6],[26,40.75]],
+ TRM=[[27,40.6],[27.5,40.95],[28.2,41],[29,40.95],[29.9,40.75],[29.2,40.45],[28.5,40.4],[27.7,40.35],[27,40.45]],
+ TRSY={mer:[28.98,41.01],sak:[30.4,40.78],brs:[29.06,40.19],izm:[27.14,38.42],dag:[41.27,39.9],trb:[39.72,41],ank:[32.86,39.93],pal:[30.71,36.89]},
+ trP=([a,b])=>[((a-25.4)/19.8*600).toFixed(1),((42.5-b)/7*270).toFixed(1)];
+function trHarita(){const yol=L=>'M'+L.map(p=>trP(p).join(' ')).join('L')+'Z',bur=TRSY[CITY.id];let o='';
+ for(const c of CITYS){const p=TRSY[c.id];if(!p||c.id===CITY.id||!(G.br[c.id]||c.price===0))continue;const a=trP(bur||p),b=trP(p);o+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="var(--tm,#ffc233)" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".75"/>`}
+ for(const c of CITYS){const p=TRSY[c.id];if(!p)continue;const[x,y]=trP(p),here=CITY.id===c.id,own=c.price===0||G.br[c.id],lk=G.lvl<c.lvl,sol=+x>470||c.id==='mer',ust=c.id==='sak'||c.id==='trb'||c.id==='mer';
+  o+=`<g data-m="trSec" data-v="${c.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/>${here?`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="var(--tm,#ffc233)" stroke-width="2.5"/>`:''}<circle cx="${x}" cy="${y}" r="${here?6:5}" fill="${here?'var(--tm,#ffc233)':own?'#58d68a':lk?'#6b7479':'#ffffff'}" stroke="#0d1114" stroke-width="1.5"/><text x="${+x+(sol?-10:10)}" y="${+y+(ust?-9:5)}" text-anchor="${sol?'end':'start'}" font-size="15" font-weight="700" fill="${lk&&!own?'#93a1a8':'#fff'}" paint-order="stroke" stroke="#0d1114" stroke-width="3">${c.n}${here?'':own?'':lk?` · Sv ${c.lvl}`:''}</text></g>`}
+ return`<div class="cd" data-trh="1" style="padding:8px 8px 6px"><svg viewBox="0 0 600 270" style="display:block;width:100%;height:auto;font-family:'Barlow Condensed',sans-serif" role="img" aria-label="Türkiye haritası"><rect width="600" height="270" rx="12" fill="#12303e"/><path d="${yol(TRS)}" fill="#2f5a3e" stroke="#7fb08a" stroke-width="1.5" stroke-linejoin="round"/><path d="${yol(TRM)}" fill="#12303e"/>${o}</svg><p style="margin:6px 4px 0;color:var(--mut);font-size:13px">Sarı: bulunduğun şehir. Yeşil: şuben var. Beyaz: şube açabilirsin. Gri: seviyen yetmiyor. Şehre dokun, kartına insin.</p></div>`}
+DO.trSec=id=>{const L=[...$('menu').querySelectorAll('.cd')].filter(e=>!e.dataset.trh),e=L[CITYS.findIndex(c=>c.id===id)];if(!e)return;e.scrollIntoView({block:'center',behavior:'smooth'});e.style.outline='2px solid var(--tm,#ffc233)';setTimeout(()=>{e.style.outline=''},1600)};
+{const f0=VW.g_sehir;VW.g_sehir=function(...a){return trHarita()+f0.apply(this,a)}}
 
 </script><script>/* web.js */
 // ---------- Ana ekran sürümü: kurulum adımları, ekran uyanık kalsın, oyun içi YouTube penceresi ----------
