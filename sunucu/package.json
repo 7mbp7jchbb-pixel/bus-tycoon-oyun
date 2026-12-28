@@ -1,0 +1,18 @@
+{
+  "name": "ucbt-ortak",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ultimate City Bus Tycoon 3D ortak şehir sunucusu",
+  "cloudflare": {
+    "label": "Bus Tycoon ortak şehir",
+    "bindings": {
+      "SAHIP": {
+        "description": "Oyunda sahip girişi için **kendi belirleyeceğin** şifre (en az 6 karakter). Kimseyle paylaşma."
+      }
+    }
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
