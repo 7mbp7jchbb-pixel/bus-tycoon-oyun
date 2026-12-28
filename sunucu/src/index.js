@@ -79,6 +79,7 @@ export class Dunya extends DurableObject {
     try {
       if (yol === '/ws') return await this.baglan(req, u, ip);
       if (yol === '/durum') return yanit(await this.durum(u));
+      if (yol === '/odalar') return yanit(this.odalar());
       if (req.method !== 'POST') return yanit({ hata: 'yol' }, 404);
       let g = null;
       try { g = JSON.parse((await req.text()).slice(0, 4000)) } catch (e) {}
@@ -92,6 +93,12 @@ export class Dunya extends DurableObject {
     } catch (e) { return yanit({ hata: 'sunucu' }, 500) }
   }
 
+  // açık sunucuların doluluğu; özel odaların kodu hiçbir zaman dışarı verilmez
+  odalar() {
+    const n = {};
+    for (const w of this.state.getWebSockets()) { const a = this.ek(w); if (a && !a.cik && a.oda.startsWith('o:ACIK')) { const k = a.oda.slice(2); n[k] = (n[k] || 0) + 1 } }
+    return { ok: 1, kisi: ODA_KISI, n };
+  }
   async durum(u) {
     const c = (u.searchParams.get('c') || '').replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase(), H = this.state.getWebSockets();
     let s = 0;

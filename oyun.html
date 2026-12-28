@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="28.12 23:36";window.__kayit=null</script>
+<script>window.__web="28.12 23:43";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -10301,7 +10301,7 @@ const BRB={dur:'',rm:null,L:new Map(),un:null,gt:0,gd:'',st:'',sj:'',sc:0,h:0,l:
 KEYS.push('brAd');
 const BRL=['Selam kaptan!','Gel peşime.','Yavaşla, bekle beni.','Molada buluşalım.','Yol açık, bas!','Ellerine sağlık kaptan.','Görüşürüz, eyvallah.'];
 const brTemiz=(s,n)=>String(s??'').replace(/[<>&"'`\\\u0000-\u001f\u200b-\u200f\u2028-\u202e\u2060-\u206f]/g,'').trim().slice(0,n),brAdim=()=>brTemiz(G.brAd||G.co,18)||'Kaptan',brSay=(v,a,b,d=0)=>{v=+v;return isFinite(v)?clamp(v,a,b):d};
-const brAcik=()=>G.set.brl!==0;
+const brAcik=()=>BRB.ort?!!ORT.od:G.set.brl!==0,brOzel=()=>!BRB.ort||!!ORT.od&&!ORT.od.startsWith('ACIK');
 // ---- bağlan ----
 async function brbBag(){if(BRB.dur||!brAcik())return;BRB.dur='bag';let r=null;try{const c=window.claude;r=c&&c.use?await c.use('room'):null}catch(e){}if(!r&&typeof ortOda==='function')try{r=ortOda()}catch(e){}if(!r){BRB.dur='yok';return}BRB.rm=r;BRB.dur='var';BRB.un=r.onPeers(brbGelen,()=>{BRB.dur='yok';BRB.rm=null;brbBos()});if(!BRB.iv)BRB.iv=setInterval(brbGonder,110)}
 function brbBos(){for(const k of[...BRB.L.keys()])brbCik(k,1)}
@@ -10321,11 +10321,11 @@ function brbSabitAl(f,s){const id=brbModel(s),e={};if(s.e&&typeof s.e==='object'
 function brbGelen(c){const var_=new Set;for(const p of c.peers){if(p.sameTab||p.kind!=='viewer')continue;const o=p.presence;if(!o||o.v!==1){if(BRB.L.has(p.peer))brbCik(p.peer);continue}var_.add(p.peer);let f=BRB.L.get(p.peer);if(!f){f={id:p.peer,h:o.h|0,ln:Array.isArray(o.l)?o.l[0]:0,gh:1,dr:0,wr:0,x:0,z:0,y:0,ya:0,tya:0,px:0,pz:0,py:0,pya:0,ph:0,pv:0};BRB.L.set(p.peer,f)}if(f.p===p)continue;f.p=p;f.d='sya'.includes(o.d)||'goht'.includes(o.d)?String(o.d)[0]:'g';f.ben=!!p.isMe;
   if(o.s&&typeof o.s==='object'){const j=JSON.stringify(o.s);if(j!==f.sj&&j.length<3000){f.sj=j;try{brbSabitAl(f,o.s)}catch(e){f.s=null}}}
   if(Array.isArray(o.q)&&o.q.length>=13){const q=o.q.slice(0,13).map(v=>brSay(v,-9000,9000));if(!f.q||Math.hypot(q[0]-f.x,q[1]-f.z)>28){f.x=q[0];f.z=q[1];f.y=q[2];f.ya=q[3];f.tya=q[6];f.gh=1}if(!f.q||Math.hypot(q[8]-f.px,q[9]-f.pz)>16){f.px=q[8];f.pz=q[9];f.py=q[10];f.pya=q[11]}f.q=q;f.qt=performance.now()}else if(!'sya'.includes(f.d))f.q=null;
-  if(f.s&&!f.sy&&f.d!=='t'){f.sy=1;if(G.mode!=='title'&&!BRB.ort)toast(`${f.s.ad} oyuna girdi.`,'ok',1);BRB.h_=1}
+  if(f.s&&!f.sy&&f.d!=='t'){f.sy=1;if(G.mode!=='title'&&brOzel())toast(`${f.s.ad} ${BRB.ort?'odaya':'oyuna'} girdi.`,'ok',1);BRB.h_=1}
   const h=o.h|0;if(h!==f.h){f.h=h;const u=brUz(f);if(u<150&&!isHub()&&!(BRB.ort&&performance.now()-(f.ht||0)<1500)){f.ht=performance.now();Snd.carHorn(u*.4)}}
   if(Array.isArray(o.l)&&o.l[0]!==f.ln){f.ln=o.l[0];const t=BRL[brSay(o.l[1],0,BRL.length-1)|0];if(f.s&&t&&G.mode!=='title'&&(!BRB.ort||brUz(f)<300&&performance.now()-(f.lt||0)>4000)){f.lt=performance.now();f.sz=[t,performance.now()+6500];toast(`${f.s.ad}: ${t}`,'ok',1);Snd.ding&&Snd.ding()}}}
  for(const k of[...BRB.L.keys()])if(!var_.has(k))brbCik(k)}
-function brbCik(k,q){const f=BRB.L.get(k);if(!f)return;BRB.L.delete(k);const e=BRB.lb.get(k);if(e){e.remove();BRB.lb.delete(k)}if(BRB.go===k){BRB.go=null}if(!q&&!BRB.ort&&f.sy&&f.s&&G.mode!=='title')toast(`${f.s.ad} oyundan çıktı.`,'',1)}
+function brbCik(k,q){const f=BRB.L.get(k);if(!f)return;BRB.L.delete(k);const e=BRB.lb.get(k);if(e){e.remove();BRB.lb.delete(k)}if(BRB.go===k){BRB.go=null}if(!q&&brOzel()&&f.sy&&f.s&&G.mode!=='title')toast(`${f.s.ad} ${BRB.ort?'odadan':'oyundan'} çıktı.`,'',1)}
 const brAyni=f=>!!(f.s&&f.q&&f.s.c===CITY.id&&'sya'.includes(f.d)),brUst=f=>f.m?busMesh(f.m).H||3.1:3.1,brYer=f=>f.d==='s'?[f.x,f.z]:[f.px,f.pz],brUz=f=>{if(!brAyni(f)||!G.fleet||HW.on)return 1e9;const p=meP(),q=brYer(f);return Math.hypot(p[0]-q[0],p[1]-q[1])};
 const brYakin=()=>{let b=null,d=1e9;for(const f of BRB.L.values()){const u=brUz(f);if(u<d){d=u;b=f}}return b};
 // ---- hareket: gelen konuma yumuşak uyum ----
@@ -10409,23 +10409,23 @@ function ortGonder(zor){const w=ORT.ws;if(!w||w.readyState!==1||ORT.dur!=='var')
 function ortBen(p){if(!p||typeof p!=='object')return;if(p.v===null){ortKes();return}const b=ORT.ben;for(const k of['d','h','l','q'])if(k in p){if(p[k]===null||p[k]===undefined)delete b[k];else b[k]=p[k]}
  if('s'in p){if(p.s&&typeof p.s==='object'){ORT.s=p.s;ORT.sy=1}else ORT.s=null}
  if(b.d==='t'||!ORT.s){if(ORT.ws)ortKes(1);return}// giriş ekranında bağlantı tutulmaz
- const c=String(ORT.s.c||'');if(c!==ORT.c||!ORT.ws&&!ORT.zm&&ORT.dur!=='yasak'&&ORT.dur!=='kilit'){ORT.c=c;ortBagla()}else ortGonder()}
+ const c=String(ORT.s.c||'');if(!ORT.c||!ORT.ws&&!ORT.zm&&ORT.dur!=='yasak'&&ORT.dur!=='kilit'){ORT.c=c;ortBagla()}else ortGonder()}
 // ---- bağlantı ----
-function ortBagla(){ortKes(1);if(!ORT.cb||!ORT.adr||!ORT.s||!ORT.c||document.hidden)return;let w;try{w=new WebSocket(ORT.adr+'/ws?c='+encodeURIComponent(ORT.c)+'&d='+ortCihaz())}catch(e){ortTekrar();return}
+function ortBagla(){ortKes(1);if(!ORT.cb||!ORT.adr||!ORT.s||!ORT.c||document.hidden)return;let w;try{w=new WebSocket(ORT.adr+'/ws?c='+encodeURIComponent(ORT.c)+'&d='+ortCihaz()+'&o='+ORT.od)}catch(e){ortTekrar();return}
  ORT.ws=w;ORT.dur='bag';ORT.ret='';w.onmessage=e=>{if(ORT.ws===w)ortGelen(e)};w.onerror=()=>{};
- w.onclose=()=>{if(ORT.ws!==w)return;ORT.ws=null;const r=ORT.ret;if(ORT.P.size){ORT.P.clear();ortKir()}if(r==='yasak'||r==='kilit'){ORT.dur=r;return}ORT.dur='kop';ortTekrar(r?300:0)}}
+ w.onclose=()=>{if(ORT.ws!==w)return;ORT.ws=null;const r=ORT.ret;if(ORT.P.size){ORT.P.clear();ortKir()}if(r==='yasak'||r==='kilit'){ORT.dur=r;return}if(r==='odadolu'||r==='dolu'){ortCik();toast('Bu oda dolu. Başka bir odaya gir ya da kendi odanı kur.','bad');if(!$('menu').hidden)keep();return}ORT.dur='kop';ortTekrar(r?300:0)}}
 function ortTekrar(sn){clearTimeout(ORT.zm);const d=sn||[3,8,20,60,180,300][Math.min(ORT.dn++,5)];ORT.zm=setTimeout(()=>{ORT.zm=0;if(ORT.cb&&!ORT.ws&&ORT.s&&ORT.ben.d!=='t')ortBagla()},d*1000)}
 function ortKes(yum){clearTimeout(ORT.zm);ORT.zm=0;const w=ORT.ws;ORT.ws=null;if(w)try{w.onclose=null;w.onmessage=null;w.close()}catch(e){}if(ORT.P.size){ORT.P.clear();ortKir()}if(!yum)ORT.dur='';else if(ORT.dur==='var'||ORT.dur==='bag')ORT.dur='kop'}
 // beraber.js'in beklediği oda arayüzü
 // sunucu kuruluysa açılır, kurulu değilse oyun eskisi gibi kalır
-function ortYokla(){const a=ortAdres();if(!a||ORT.on)return;fetch(a.replace(/^ws/,'http')+'/durum',{cache:'no-store'}).then(q=>q.ok?q.json():null).then(j=>{if(!j||typeof j!=='object')return;ORT.on=1;if(BRB.dur==='yok'||!BRB.dur){BRB.dur='';brbBag()}}).catch(()=>{})}
+function ortYokla(){const a=ortAdres();if(!a||ORT.on)return;fetch(a.replace(/^ws/,'http')+'/durum',{cache:'no-store'}).then(q=>q.ok?q.json():null).then(j=>{if(!j||typeof j!=='object')return;ORT.on=1;BRB.ort=1}).catch(()=>{})}
 setTimeout(ortYokla,2500);
-function ortOda(){const a=ortAdres();if(!a||!ORT.on)return null;ORT.adr=a;BRB.ort=1;const e=$('brbB');if(e&&e.lastChild&&e.lastChild.nodeType===3)e.lastChild.textContent='Kaptan';return{onPeers(cb){ORT.cb=cb;return()=>{ORT.cb=null;ortKes()}},presence(p){try{ortBen(p)}catch(e){}return Promise.resolve()}}}
+function ortOda(){const a=ortAdres();if(!a||!ORT.on||!ORT.od)return null;ORT.adr=a;BRB.ort=1;const e=$('brbB');if(e&&e.lastChild&&e.lastChild.nodeType===3)e.lastChild.textContent='Kaptan';return{onPeers(cb){ORT.cb=cb;return()=>{ORT.cb=null;ortKes()}},presence(p){try{ortBen(p)}catch(e){}return Promise.resolve()}}}
 document.addEventListener('visibilitychange',()=>{if(!ORT.cb)return;clearTimeout(ORT.hz);if(document.hidden)ORT.hz=setTimeout(()=>{if(document.hidden)ortKes(1)},45000);else if(!ORT.ws&&ORT.s&&ORT.ben.d!=='t'&&ORT.dur!=='yasak'&&ORT.dur!=='kilit'){ORT.dn=0;ortBagla()}});
 setInterval(()=>{const w=ORT.ws;if(w&&w.readyState===1&&performance.now()-ORT.sonG>25000)try{w.send('k');ORT.sonG=performance.now()}catch(e){}},5000);
 // ---- yakınlık sırası, düğme, ilk görüşte tek ipucu ----
 YT.push(dt=>{if(!BRB.ort)return;const e=$('brbB'),y=!(ORT.yk<260)||!BRB.L.size;if(e&&e.hidden!==y)e.hidden=y;if((ORT.yt-=dt)>0)return;ORT.yt=.5;const L=[];for(const f of BRB.L.values()){f.sr=99;if(brAyni(f))L.push([brUz(f),f])}L.sort((a,b)=>a[0]-b[0]);L.forEach((q,i)=>q[1].sr=i);ORT.yk=L.length?L[0][0]:1e9;
- if(L.length&&!G.stats.ortI&&ORT.yk<200&&(G.mode==='drive'||G.mode==='walk')){G.stats.ortI=1;toast('Ortak şehir: yakındaki kaptanları görürsün. Kapatmak için menüden Birlikte sür.','ok',1)}});
+ if(L.length&&!G.stats.ortI&&ORT.yk<200&&(G.mode==='drive'||G.mode==='walk')){G.stats.ortI=1;toast('Odandaki kaptanlar yolda görünür. Çıkmak için menüden Birlikte sür.','ok',1)}});
 // ---- gizle ve şikâyet ----
 const ortKim=k=>{const o=ORT.P.get(+String(k).slice(1));return o?o.kim:''};
 function ortGizle(k){const kim=ortKim(k);if(!kim)return;G.ortEng=G.ortEng||[];if(!G.ortEng.includes(kim))G.ortEng.push(kim);if(G.ortEng.length>100)G.ortEng.splice(0,G.ortEng.length-100);const o=ORT.P.get(+String(k).slice(1));if(o)ortKisi(o);save()}
@@ -10433,12 +10433,33 @@ function ortSikayet(k){const f=BRB.L.get(k),kim=ortKim(k);if(!f||!f.s||!kim)retu
 Object.assign(DO,{ortGz(k){ortGizle(k);toast('Bu kaptan sana artık görünmeyecek.','',1);keep()},ortSk(k){ortSikayet(k)},ortGs(){G.ortEng=[];for(const o of ORT.P.values())ortKisi(o);save();keep()}});HDO.ortGz=DO.ortGz;HDO.ortSk=DO.ortSk;HDO.ortGs=DO.ortGs;
 {const p0=brbPanel;brbPanel=function(){p0();const p=$('brp');if(!p||p.hidden||!BRB.ort)return;if(!p._ort){p._ort=1;p.addEventListener('click',q=>{const b=q.target.closest('[data-br]');if(!b)return;const k=b.dataset.br;if(k!=='gz'&&k!=='sk')return;q.stopPropagation();Snd.start();p.hidden=true;if(k==='gz'){ortGizle(p._f);toast('Bu kaptan sana artık görünmeyecek.','',1)}else ortSikayet(p._f)},true)}p.querySelector('.cp').insertAdjacentHTML('beforeend','<button data-br="gz" class="k">Gizle</button><button data-br="sk" class="k">Şikâyet et</button>')}}
 // ---- sayfa ----
-{const v0=VW.beraber;VW.beraber=()=>{if(!BRB.ort)return v0();const ac=brAcik(),d=ORT.dur,S=[...BRB.L.values()].filter(f=>f.s&&f.s.c===CITY.id).sort((a,b)=>brUz(a)-brUz(b)),uz=u=>u<9e8?' · '+(u<995?Math.round(u/5)*5+' m':(u/1000).toFixed(1).replace('.',',')+' km'):'';
- const dur=!ac?'Kapalı':d==='var'?(S.length?S.length+' kaptan':'Bağlı'):d==='yasak'?'Engellendi':d==='kilit'?'Davet gerekli':d==='bag'?'Bağlanıyor':'Bağlı değil';
- const kisi=S.map(f=>`<div class="op"><div><b>${esc(f.s.ad)}</b><p>${f.s.co?esc(f.s.co)+' · ':''}${f.s.lv}. seviye · ${esc(brNe(f))}${uz(brUz(f))}</p></div><div class="rw">${brAyni(f)&&!HW.on&&!G.trip&&!G.dm?B1('brG',f.id,'Yanına git','s'):''}${B1('ortGz',f.id,'Gizle','s')}${B1('ortSk',f.id,'Şikâyet et','s')}</div></div>`).join('');
- const ic=!ac?'<p>Kapalıyken diğer kaptanlar seni görmez, sen de onları görmezsin.</p>':d==='var'?(kisi||'<p>Şu an bu şehirde başka kaptan yok. Biri gelince burada ve haritada görünür.</p>'):d==='yasak'?'<p>Bu telefon ortak şehre alınmıyor.</p>':d==='kilit'?'<p>Ortak şehir şu an yalnızca davetlilere açık.</p>':d==='bag'?'<p>Sunucuya bağlanılıyor.</p>':'<p>Sunucuya şu an ulaşılamıyor. Oyun kendiliğinden yeniden dener; internetin açık olduğundan emin ol.</p>';
- return`<div class="cd"><div class="hd"><b>Ortak şehir</b><span>${dur}</span></div><p>Oyunu açan herkes aynı şehirde birbirini görür. Yazışma yoktur: yalnızca araçlar, görünen ad, korna ve hazır sözler.</p>${ic}<div class="rw">${B1('brA','',ac?'Kapat':'Aç',ac?'s':'r')}</div></div><div class="cd"><div class="hd"><b>Diğer kaptanlar seni hangi adla görsün?</b></div><div class="rw"><input id="brN" maxlength="18" style="flex:1" value="${esc(brAdim())}" aria-label="Görünen adın">${B1('brN','','Kaydet','s')}</div><p>Gerçek adını, telefon numaranı ya da adresini yazma.</p></div>${(G.ortEng||[]).length?`<div class="cd"><div class="hd"><b>Gizlediklerin</b><span>${G.ortEng.length} kaptan</span></div><div class="rw">${B1('ortGs','','Hepsini yeniden göster','s')}</div></div>`:''}`}}
-{const g0=VW.g_hayat;VW.g_hayat=()=>{const h=g0();if(!BRB.ort)return h;const n=[...BRB.L.values()].filter(f=>f.s&&f.s.c===CITY.id).length;return h.replace(/(<b>Birlikte sür<\/b><span>)[^<]*/,'$1'+(n?n+' kaptan bu şehirde':'Herkesle aynı şehirde'))}}
+// ---- odalar: oyuna giren tek başınadır; açık sunucuya kendi isteğiyle girer ya da kodlu oda kurar ----
+const ODL=[['ACIK1','Boğaz'],['ACIK2','Marmara'],['ACIK3','Ege'],['ACIK4','Karadeniz'],['ACIK5','Akdeniz'],['ACIK6','Anadolu']],ODH='ABCDEFGHJKLMNPRSTUVYZ23456789';
+Object.assign(ORT,{od:'',od_n:null,od_t:-1e9,od_h:0});KEYS.push('sonOda');
+const ortOdAd=k=>{const q=ODL.find(q=>q[0]===k);return q?q[1]+' sunucusu':'Özel oda'},ortKodY=k=>k.slice(0,3)+' '+k.slice(3);
+function ortGir(k){if(!ORT.on)return toast('Sunucuya şu an ulaşılamıyor.','bad',1);if(ORT.od===k)return;if(ORT.od)ortCik();ORT.od=k;ORT.c='';ORT.dn=0;ORT.dur='bag';G.sonOda=k;save();BRB.dur='';BRB.sj='';BRB.st0=-1e9;brbBag();if(!$('menu').hidden)keep()}
+function ortCik(){if(!ORT.od)return;brbKapat();ORT.od='';ORT.c='';ORT.s=null;ORT.yk=1e9;ORT.od_t=-1e9}
+function ortSay(){const n=performance.now();if(!ORT.on||n-ORT.od_t<9000)return;ORT.od_t=n;fetch(ORT.adr0().replace(/^ws/,'http')+'/odalar',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ORT.od_h=j&&j.n?0:1;if(j&&j.n&&typeof j.n==='object')ORT.od_n=j.n;if(tab==='beraber'&&!$('menu').hidden&&!ORT.od&&document.activeElement!==$('odK')&&document.activeElement!==$('brN'))keep()}).catch(()=>{ORT.od_h=1})}
+ORT.adr0=()=>ORT.adr||ortAdres();
+setInterval(()=>{if(tab==='beraber'&&!$('menu').hidden&&!ORT.od&&!document.hidden)ortSay()},3000);
+Object.assign(DO,{odG(k){if(ODL.some(q=>q[0]===k)||/^[A-Z0-9]{6}$/.test(k))ortGir(k)},odC(){ortCik();toast('Odadan çıktın. Tek başınasın.','',1);keep()},
+ odY(){let k='';const r=crypto.getRandomValues(new Uint32Array(6));for(const v of r)k+=ODH[v%ODH.length];ortGir(k);toast('Odan hazır. Kodu arkadaşına gönder.','ok',1)},
+ odK(){const e=$('odK'),k=String(e&&e.value||'').toLocaleUpperCase('en').replace(/[^A-Z0-9]/g,'');if(k.length!==6)return toast('Oda kodu 6 harf ve sayıdır.','bad',1);ortGir(k)},
+ async odP(){const k=ORT.od,x=`Dolmuşta buluşalım! Oyunda Birlikte sür sayfasını aç, oda kodunu yaz: ${ortKodY(k)}`;try{if(navigator.share){await navigator.share({text:x});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(ortKodY(k));toast('Oda kodu kopyalandı.','ok',1)}catch(e){toast('Oda kodun: '+ortKodY(k),'ok',1)}}});
+for(const k of['odG','odC','odY','odK','odP'])HDO[k]=DO[k];
+{const v0=VW.beraber;VW.beraber=()=>{if(!BRB.ort)return v0();const od=ORT.od,oz=od&&!od.startsWith('ACIK'),d=ORT.dur;let h='';
+ if(!od){ortSay();const n=ORT.od_n||{},son=G.sonOda&&/^[A-Z0-9]{6}$/.test(G.sonOda)&&!G.sonOda.startsWith('ACIK')?G.sonOda:'';
+  h=`<div class="cd"><div class="hd"><b>Tek başınasın</b></div><p>Bir odaya girmeden kimse seni görmez, sen de kimseyi görmezsin. Aynı odadakiler birbirinin aracını yolda görür. Yazışma yoktur.</p></div>
+<div class="cd"><div class="hd"><b>Arkadaşınla oyna</b></div><p>Odanı kur, çıkan kodu gönder. Yalnız kodu bilen girer.</p><div class="rw">${B1('odY','','Oda kur','r')}${son?B1('odG',son,'Son odaya dön: '+ortKodY(son),'s'):''}</div><div class="rw"><input id="odK" maxlength="8" style="flex:1" placeholder="Oda kodu" autocapitalize="characters" autocomplete="off" aria-label="Oda kodu">${B1('odK','','Katıl','s')}</div></div>
+<div class="cd"><div class="hd"><b>Açık sunucular</b><span>Herkes girebilir</span></div>${ODL.map(([k,a])=>{const q=n[k]|0,f=q>=16;return`<div class="op"><div><b>${a}</b><p>${ORT.od_n?q?q+' / 16 kaptan':'Boş':'…'}</p></div>${B1('odG',k,f?'Dolu':'Gir','s',f)}</div>`}).join('')}</div>`}
+ else{const S=[...BRB.L.values()].filter(f=>f.s).sort((a,b)=>brUz(a)-brUz(b)),uz=u=>u<9e8?' · '+(u<995?Math.round(u/5)*5+' m':(u/1000).toFixed(1).replace('.',',')+' km'):'',yer=f=>f.s.c===CITY.id?brNe(f)+uz(brUz(f)):((CITYS.find(c=>c.id===f.s.c)||{}).n||'Başka')+' şehrinde';
+  const kisi=S.map(f=>`<div class="op"><div><b>${esc(f.s.ad)}</b><p>${f.s.co?esc(f.s.co)+' · ':''}${f.s.lv}. seviye · ${esc(yer(f))}</p></div><div class="rw">${brAyni(f)&&!HW.on&&!G.trip&&!G.dm?B1('brG',f.id,'Yanına git','s'):''}${B1('ortGz',f.id,'Gizle','s')}${B1('ortSk',f.id,'Şikâyet et','s')}</div></div>`).join('');
+  const ic=d==='var'?(kisi||`<p>${oz?'Arkadaşın girince burada görünür.':'Şu an bu sunucuda başka kaptan yok.'}</p>`):d==='yasak'?'<p>Bu telefon odalara alınmıyor.</p>':d==='kilit'?'<p>Odalar şu an yalnızca davetlilere açık.</p>':d==='bag'?'<p>Odaya giriliyor.</p>':'<p>Bağlantı koptu, kendiliğinden yeniden deneniyor.</p>';
+  h=`<div class="cd"><div class="hd"><b>${ortOdAd(od)}</b><span>${d==='var'?S.length+1+' / 16':d==='bag'?'Bağlanıyor':'Bağlı değil'}</span></div>${oz?`<div class="odk" aria-label="Oda kodu">${ortKodY(od)}</div>`:''}<div class="rw">${oz?B1('odP','','Kodu gönder','r'):''}${B1('odC','','Odadan çık','s')}</div></div><div class="cd"><div class="hd"><b>Odadaki kaptanlar</b></div>${ic}</div>`}
+ return h+`<div class="cd"><div class="hd"><b>Diğer kaptanlar seni hangi adla görsün?</b></div><div class="rw"><input id="brN" maxlength="18" style="flex:1" value="${esc(brAdim())}" aria-label="Görünen adın">${B1('brN','','Kaydet','s')}</div><p>Gerçek adını, telefon numaranı ya da adresini yazma.</p></div>${(G.ortEng||[]).length?`<div class="cd"><div class="hd"><b>Gizlediklerin</b><span>${G.ortEng.length} kaptan</span></div><div class="rw">${B1('ortGs','','Hepsini yeniden göster','s')}</div></div>`:''}`}}
+const ortAlt=()=>{if(!ORT.od)return'Oda kur ya da sunucuya gir';const n=[...BRB.L.values()].filter(f=>f.s).length;return ortOdAd(ORT.od)+(n?` · ${n} kaptan`:'')};
+{const g0=VW.g_hayat;VW.g_hayat=()=>{const h=g0();return BRB.ort?h.replace(/(<b>Birlikte sür<\/b><span>)[^<]*/,'$1'+ortAlt()):h}}
+{const s=document.createElement('style');s.textContent='.odk{margin:10px 0;padding:12px;border-radius:12px;background:#ffffff0f;text-align:center;font-size:30px;font-weight:800;letter-spacing:.18em;font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text}';document.head.append(s)}
 {const s=document.createElement('style');s.textContent='#brp .cp .k{background:transparent;box-shadow:inset 0 0 0 1px #ffffff2e;color:#c5d0d5}';document.head.append(s)}
 // ---- sunucu denemesi: adresin sonuna ?ortakdene yazılınca bağlantıyı sınar ve sonucu yazar ----
 if(/[?&]ortakdene\b/.test(location.search))setTimeout(()=>{const a=ortAdres(),d=document.createElement('pre');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483600;margin:0;padding:10px;border-radius:10px;background:#000d;color:#9f9;font:13px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere';document.body.append(d);const y=t=>{d.textContent+=t+'\n'};y('ortak sunucu: '+(a||'adres yok'));if(!a)return;const t0=performance.now();let w;try{w=new WebSocket(a+'/ws?c=dene&d='+ortCihaz())}catch(e){y('açılamadı: '+e.message);return}w.onopen=()=>y('bağlandı '+Math.round(performance.now()-t0)+' ms');w.onmessage=e=>{const t=String(e.data);y('geldi: '+t.slice(0,170));if(t.includes('"hg"')){w.send(JSON.stringify({t:'p',v:{d:'s'}}));w.send('k');setTimeout(()=>w.close(),700)}};w.onclose=e=>y('kapandı '+e.code+' '+e.reason);w.onerror=()=>y('hata');fetch(a.replace(/^ws/,'http')+'/durum').then(r=>r.json()).then(j=>y('durum: '+JSON.stringify(j))).catch(e=>y('durum alınamadı: '+e.message))},1500);
@@ -10562,7 +10583,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='71',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='72',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -14455,7 +14476,7 @@ for(const k of['g_hayat','profil']){const v0=VW[k];if(v0)VW[k]=()=>{const h=v0()
 setInterval(()=>{if(tab!=='paket'||$('menu').hidden||G.pkt||!pktVar())return;const e=document.querySelector('.pkh .hd span');if(e)e.textContent='Deneme '+pktKal()},1000);
 {const s=document.createElement('style');s.textContent='.pkh{background:linear-gradient(135deg,#3a2c10,#1b1710 70%)!important;box-shadow:inset 0 0 0 1px #d2a33c66}.pkh .hd b{display:flex;align-items:center;gap:8px;color:#f2cd74}.pkh svg{width:24px;height:24px;fill:none;stroke:#e6b548;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.pkb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pkb button{min-height:78px;padding:6px;border-radius:12px;background:#ffffff0d;color:inherit;font:600 12.5px/1.2 inherit;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}.pkb i{display:block;height:40px;border-radius:8px}.pkb .on{box-shadow:0 0 0 2px #e6b548}.pkb button:disabled{opacity:.72}.pkc{display:grid;place-items:center;min-width:44px;border-radius:8px;background:#f4f4f0;color:#14181b;font-weight:800}@media(max-width:480px){.pkb{grid-template-columns:repeat(2,1fr)}}';document.head.append(s)}
 // ---- Birlikte sür: Evim sayfasının başında ve durdurma menüsünde ----
-{const say=()=>BRB.L?[...BRB.L.values()].filter(f=>f.s&&f.s.c===CITY.id).length:0,tl=()=>{const n=say();return tile('beraber','brb','Birlikte sür',n?n+' kaptan bu şehirde':'Diğer kaptanları gör',n)},bas=(h,x)=>{const a='<div class="tls">',i=h.indexOf(a);return i<0?h:h.slice(0,i+a.length)+x+h.slice(i+a.length)};
+{const say=()=>BRB.L?[...BRB.L.values()].filter(f=>f.s&&f.s.c===CITY.id).length:0,tl=()=>tile('beraber','brb','Birlikte sür',ortAlt(),say()),bas=(h,x)=>{const a='<div class="tls">',i=h.indexOf(a);return i<0?h:h.slice(0,i+a.length)+x+h.slice(i+a.length)};
 const h0=VW.g_hayat;VW.g_hayat=()=>{let h=h0(),t='';h=h.replace(/<button class="tl" data-p="beraber">[\s\S]*?<\/button>/,q=>(t=q,''));return t?bas(h,t):h};
 const m0=VW.mola;VW.mola=()=>{const h=m0();return BRB.ort&&!HW.on&&!GNS.on?bas(h,tl()):h}}
 
