@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="28.12 04:19";window.__kayit=null</script>
+<script>window.__web="28.12 06:56";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -9921,7 +9921,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='55',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='56',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -13376,10 +13376,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!YTW.git)r
 {const s=document.createElement('style');s.textContent='#ytp{position:absolute;z-index:12;left:calc(112px + var(--l));top:calc(10px + var(--t));width:264px;border-radius:14px;overflow:hidden;background:#0b0f12;box-shadow:0 10px 34px #000a,inset 0 0 0 1px #ffffff24}body[data-mode=hub] #ytp{left:calc(14px + var(--l));top:calc(66px + var(--t))}body:not(.ls) #ytp{left:calc(50% - 132px);top:calc(96px + var(--t))}#ytp[hidden]{display:none}#ytp .ytb{display:none}#ytp.mini{transform:scale(.36);transform-origin:0 0;border-radius:26px}body.ls:not([data-mode=hub]) #ytp.mini{left:calc(8px + var(--l));top:calc(98px + var(--t))}#ytp.mini header{display:none}#ytp.mini .ytb{display:block;position:absolute;inset:0;z-index:2;background:none;border-radius:0}#ytp header{display:flex;align-items:center;gap:9px;height:38px;padding-left:12px;color:#eef2f4;touch-action:none;cursor:move}#ytp header i{width:16px;height:9px;border:solid #ffffff80;border-width:2px 0}#ytp header b{flex:1;font:700 16px/1 "Barlow Condensed",sans-serif}#ytp header button{width:40px;height:36px;background:none;color:#fff;font-size:20px;line-height:1;padding:0}#ytp iframe{display:block;width:264px;height:200px;border:0}#srt{position:absolute;z-index:30;left:50%;top:calc(12px + var(--t));transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(430px,calc(var(--W) - 40px));background:#0d1215f2;color:#fff;border-radius:14px;padding:9px 6px 9px 12px;font:600 15px/1.25 Barlow,sans-serif;box-shadow:0 10px 30px #0009,inset 0 0 0 1px #ffc23366}#srt svg{flex:none;width:30px;height:30px;fill:none;stroke:#ffc233;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#srt button{flex:none;width:40px;height:40px;background:none;color:#fff;font-size:22px;line-height:1;padding:0}';document.head.append(s)}
 
 // ---- yeni sürüm: sunucuda daha yenisi varsa garajda küçük bir düğme çıkar, dokununca kaydedip yeniler ----
-{let z=0,yn='';const YK=window.__yk,bak=async()=>{const n=Date.now();if(document.hidden||n-z<3e5||location.protocol==='file:')return;z=n;
+{let z=0,yn='',inen=0,haz=0,oto=0;const YK=window.__yk,
+ depo=async(ad,t)=>{if(window.caches){const c=await caches.open('ucbt-yk');await c.put('/__yk/'+ad,new Response(t,{headers:{'content-type':'text/plain;charset=utf-8'}}));return}await new Promise((ok,r)=>{const q=indexedDB.open('ucbt-yk',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onerror=()=>r(q.error);q.onsuccess=()=>{const tx=q.result.transaction('d','readwrite');tx.objectStore('d').put(t,ad);tx.oncomplete=()=>ok();tx.onerror=()=>r(tx.error)}})},
+ depoOku=async ad=>{try{if(window.caches){const c=await caches.open('ucbt-yk'),r=await c.match('/__yk/'+ad);return r?await r.text():null}}catch(e){}return null},
+ indir=async(k,b)=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),90000),r=await fetch(k+'oyun.html?n='+b.n,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());clearTimeout(tm);if(b.boy&&u.length!==+b.boy)throw 0;if(b.sha&&window.crypto&&crypto.subtle){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',u.buffer))].map(x=>('0'+x.toString(16)).slice(-2)).join('');if(h!==b.sha)throw 0}const t=new TextDecoder('utf-8').decode(u);if(t.indexOf('</html>')<0)throw 0;return t},
+ bak=async()=>{const n=Date.now();if(document.hidden||n-z<3e5||location.protocol==='file:')return;z=n;
  // yükleyiciyle açıldıysa depodaki sürüme bakılır: daha yenisi varsa yenileyince kendiliğinden iner
- if(YK&&YK.k&&YK.k.length){for(const k of YK.k)try{const r=await fetch(k+'surum.json?'+n,{cache:'no-store'});if(!r.ok)continue;const o=await r.json();if(o&&o.n){if(+o.n>(+YK.b.n||0)&&+o.n!==+(localStorage.getItem('ucbt_yk_kotu')||0)){yn=o.v||'';cik()}return}}catch(e){}return}
- try{const r=await fetch('surum.json?'+n,{cache:'no-store'});if(!r.ok)return;const o=await r.json();if(o&&o.su&&window.__web&&o.su!==window.__web){yn=o.v||'';cik()}}catch(e){}},cik=()=>{let e=$('ynS');const ok=yn&&(G.mode==='title'||G.mode==='hub');if(!ok){if(e)e.hidden=true;return}if(!e){e=document.createElement('button');e.id='ynS';e.innerHTML='<b>Yeni sürüm hazır</b><span>Dokun, kaydın durur</span>';e.addEventListener('click',()=>{try{if(G.mode!=='title')save(true)}catch(q){}e.textContent='Yenileniyor…';setTimeout(()=>location.reload(),250)});$('app').append(e)}e.hidden=false};
+ if(YK&&YK.k&&YK.k.length){if(inen)return;const kt=+(localStorage.getItem('ucbt_yk_kotu')||0);let en=null,ek='';
+  // bütün kaynaklara bakılır, en yenisi geçerlidir: kaynaklardan biri eski kopyayı tutuyor olabilir
+  await Promise.all(YK.k.map(async k=>{try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000),r=await fetch(k+'surum.json?'+n,{cache:'no-store',signal:c.signal});clearTimeout(tm);if(!r.ok)return;const o=await r.json();if(o&&o.n&&(!en||+o.n>+en.n)){en=o;ek=k}}catch(e){}}));
+  if(!en||+en.n<=(+YK.b.n||0)||+en.n===kt)return;
+  // yenisini oyun kendisi indirip telefona yazar; yeniden açılınca yükleyici onu bulur ve açar
+  if(haz!==+en.n){inen=1;try{let t=null;for(const k of[ek,...YK.k.filter(q=>q!==ek)]){try{t=await indir(k,en);break}catch(e){}}if(t){const es=await depoOku('oyun'),eb=await depoOku('bilgi');if(es&&eb){await depo('onceki',es);await depo('oncekiBilgi',eb)}await depo('oyun',t);await depo('bilgi',JSON.stringify(en));haz=+en.n}}catch(e){}inen=0}
+  yn=en.v||'';cik();return}
+ try{const r=await fetch('surum.json?'+n,{cache:'no-store'});if(!r.ok)return;const o=await r.json();if(o&&o.su&&window.__web&&o.su!==window.__web){yn=o.v||'';cik()}}catch(e){}},cik=()=>{let e=$('ynS');const ok=yn&&(G.mode==='title'||G.mode==='hub');if(!ok){if(e)e.hidden=true;return}
+  // açılış ekranındayken kendiliğinden yenilenir (bir kez); garajdaysa düğme çıkar
+  if(haz&&G.mode==='title'&&!oto){oto=1;try{if(sessionStorage.getItem('ucbt_oto')!==String(haz)){sessionStorage.setItem('ucbt_oto',String(haz));location.reload();return}}catch(q){}}if(!e){e=document.createElement('button');e.id='ynS';e.innerHTML='<b>Yeni sürüm hazır</b><span>Dokun, kaydın durur</span>';e.addEventListener('click',()=>{try{if(G.mode!=='title')save(true)}catch(q){}e.textContent='Yenileniyor…';setTimeout(()=>location.reload(),250)});$('app').append(e)}e.hidden=false};
 setTimeout(bak,6000);document.addEventListener('visibilitychange',()=>setTimeout(bak,800));setInterval(()=>{bak();cik()},4000);
 // yükleyiciye haber: bu sürüm sorunsuz açıldı (açılamayan sürüm üç denemeden sonra bırakılır)
 if(YK){let n=0;const t=setInterval(()=>{if(!document.body.dataset.ok)return;if(++n<3)return;clearInterval(t);try{localStorage.setItem('ucbt_yk_iyi',String(+YK.b.n||0));localStorage.removeItem('ucbt_yk_dene')}catch(e){}},1000)}
