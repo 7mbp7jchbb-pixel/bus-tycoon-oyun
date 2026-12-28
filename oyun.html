@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="28.12 23:29";window.__kayit=null</script>
+<script>window.__web="28.12 23:36";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -10562,7 +10562,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='70',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='71',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -14454,6 +14454,10 @@ const pktTl=()=>tile('paket','tac','Kaptan Paketi',G.pkt?'Senin':pktVar()?'Denem
 for(const k of['g_hayat','profil']){const v0=VW[k];if(v0)VW[k]=()=>{const h=v0(),i=h.lastIndexOf('</div>');return h.slice(0,i)+pktTl()+h.slice(i)}}
 setInterval(()=>{if(tab!=='paket'||$('menu').hidden||G.pkt||!pktVar())return;const e=document.querySelector('.pkh .hd span');if(e)e.textContent='Deneme '+pktKal()},1000);
 {const s=document.createElement('style');s.textContent='.pkh{background:linear-gradient(135deg,#3a2c10,#1b1710 70%)!important;box-shadow:inset 0 0 0 1px #d2a33c66}.pkh .hd b{display:flex;align-items:center;gap:8px;color:#f2cd74}.pkh svg{width:24px;height:24px;fill:none;stroke:#e6b548;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.pkb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pkb button{min-height:78px;padding:6px;border-radius:12px;background:#ffffff0d;color:inherit;font:600 12.5px/1.2 inherit;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}.pkb i{display:block;height:40px;border-radius:8px}.pkb .on{box-shadow:0 0 0 2px #e6b548}.pkb button:disabled{opacity:.72}.pkc{display:grid;place-items:center;min-width:44px;border-radius:8px;background:#f4f4f0;color:#14181b;font-weight:800}@media(max-width:480px){.pkb{grid-template-columns:repeat(2,1fr)}}';document.head.append(s)}
+// ---- Birlikte sür: Evim sayfasının başında ve durdurma menüsünde ----
+{const say=()=>BRB.L?[...BRB.L.values()].filter(f=>f.s&&f.s.c===CITY.id).length:0,tl=()=>{const n=say();return tile('beraber','brb','Birlikte sür',n?n+' kaptan bu şehirde':'Diğer kaptanları gör',n)},bas=(h,x)=>{const a='<div class="tls">',i=h.indexOf(a);return i<0?h:h.slice(0,i+a.length)+x+h.slice(i+a.length)};
+const h0=VW.g_hayat;VW.g_hayat=()=>{let h=h0(),t='';h=h.replace(/<button class="tl" data-p="beraber">[\s\S]*?<\/button>/,q=>(t=q,''));return t?bas(h,t):h};
+const m0=VW.mola;VW.mola=()=>{const h=m0();return BRB.ort&&!HW.on&&!GNS.on?bas(h,tl()):h}}
 
 </script>
 <script>/* kalabalik.js */
