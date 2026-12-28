@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="28.12 09:12";window.__kayit=null</script>
+<script>window.__web="28.12 09:46";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -9921,7 +9921,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='57',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='58',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -13334,6 +13334,46 @@ YD.push((c,d)=>{if(HW.on||!City.fount||!City.fount.length||T.hour<9||T.hour>19.5
 {const k0=ckCam;ckCam=function(dt,pt){const q=k0(dt,pt),g=B.geo,ky=(G.set.kY|0)*.035,kz=(G.set.kZ|0)*.045;if(q&&g&&g.ck&&(ky||kz)){const M=M4.trs(B.x,B.y+B.bump,B.z,B.ya,B.pitch,B.roll),o=[M[4]*ky+M[8]*kz,M[5]*ky+M[9]*kz,M[6]*ky+M[10]*kz];q[0]=V.add(q[0],o);q[1]=V.add(q[1],o);if(CK.goz)CK.goz=[CK.goz[0],CK.goz[1]+ky,CK.goz[2]+kz]}return q}}
 Object.assign(DO,{kY(){G.set.kY=(G.set.kY|0)>=2?-1:(G.set.kY|0)+1;keep()},kZ(){G.set.kZ=(G.set.kZ|0)>=1?-1:(G.set.kZ|0)+1;keep()}});
 {const a0=VW.ayar;VW.ayar=()=>{const h=a0(),i=h.indexOf('<div class="cd"><div class="hd"><b>Direksiyon türü');if(i<0)return h;return h.slice(0,i)+`<div class="cd"><div class="hd"><b>Koltuk yüksekliği</b>${B1('kY','',['Alçak','Orta','Yüksek','En yüksek'][(G.set.kY|0)+1])}</div><div class="hd efs"><span>Koltuk ileri-geri</span>${B1('kZ','',['Öne','Orta','Geriye'][(G.set.kZ|0)+1])}</div><p>Sürücü kabinindeki bakış yüksekliğini ve direksiyona uzaklığı ayarlar.</p></div>`+h.slice(i)}}
+
+</script><script>/* liste58.js */
+// ---------- Muhasebeci, büyüyen şehir, kaza ve yol çalışması, yıkama köpüğü, ayna ayarı, bilet kontrolü ----------
+'use strict';
+// ---- kadro: muhasebeci vergi, sigorta, garaj gideri ve cezaları %15 düşürür; operasyon yöneticisinin adı sefer müdürü ----
+JOBS.muhasebe=['Muhasebeci',JOBS.yonetici?Math.round(JOBS.yonetici[1]*.7/10)*10:520];if(JOBS.yonetici)JOBS.yonetici[0]='Sefer müdürü';
+const MUHK=['Vergi','Sigorta','Garaj gideri','Ceza','Kaçak yolcu cezası'];
+{const m0=money;money=function(cat,a,q){if(a<0&&G.staff&&MUHK.includes(cat)&&G.staff.some(s=>s.job==='muhasebe'))a=Math.round(a*.85);return m0(cat,a,q)}}
+// ---- şehir büyür: iyi hizmet verdikçe nüfus artar, sokaklar ve trafik kalabalıklaşır ----
+const nufK=()=>(typeof CITY!=='undefined'&&(CITY.id||CITY.n))||'sehir',nufT=()=>{let h=0;for(const c of String(nufK()))h=h*31+c.charCodeAt(0)&0xffff;return 9000+h%9*1500};
+const nufAl=()=>{const o=G.stats.nuf||(G.stats.nuf={}),k=nufK();return o[k]||(o[k]=nufT())},nufArt=()=>Math.min(.35,nufAl()/nufT()-1);
+{const d0=dayEnd;dayEnd=function(off){d0(off);try{const o=G.stats.nuf||(G.stats.nuf={}),k=nufK(),e=nufAl(),y=Math.round(e*(1.002+clamp(G.rep||0,0,100)/100*.008));o[k]=y;const a=Math.floor((e/nufT()-1)*20),b=Math.floor((y/nufT()-1)*20);if(b>a&&!off){applySet();toast(`Şehir büyüyor: nüfus ${y.toLocaleString('tr-TR')}. Sokaklar kalabalıklaşıyor.`,'ok')}}catch(e){}}}
+{const a0=applySet;applySet=function(){a0();try{if(G.stats){const b=nufArt();Pd.n=Math.round(Pd.n*(1+b));Tr.n=Math.round(Tr.n*(1+b*.5))}}catch(e){}}}
+{const f0=VW.finans;VW.finans=()=>{let h=f0();try{h+=`<div class="cd"><div class="hd"><b>Şehir nüfusu</b><span>${nufAl().toLocaleString('tr-TR')}</span></div><p>İtibarın yüksek kaldıkça her gün artar; arttıkça sokaklar ve trafik kalabalıklaşır. Muhasebeci tutarsan vergi, sigorta, garaj gideri ve cezalar %15 azalır.</p></div>`}catch(e){}return h}}
+// ---- yolda olay: kaza yapmış araç ya da yol çalışması; şerit kapanır, trafik yanından dolanır ----
+const OLY={c:null,t:200+Math.random()*240,tip:0,s:null,b0:0,gec:0,L:null,koni:null};
+function olyBit(){const c=OLY.c;if(c){c.dort=0;c.oly=0;if(OLY.s){c.k=OLY.s.k;c.L=OLY.s.L;c.w=OLY.s.w}}OLY.c=null;OLY.s=null;OLY.t=420+Math.random()*360}
+YT.push(dt=>{if(G.mode!=='drive'||HW.on||!B.geo){if(OLY.c)olyBit();return}const v=Math.abs(B.v),fx=-Math.sin(B.ya),fz=-Math.cos(B.ya);
+ if(!OLY.c){OLY.t-=dt;if(OLY.t>0)return;if(v<4||AMB.c){OLY.t=20;return}let q=null,bd=215;for(const c of Tr.cars){if(c.hide||c.f||c.tram||c.amb||c.selT||c.k==='bus'||c.k==='moto')continue;const dx=c.x-B.x,dz=c.z-B.z,a=dx*fx+dz*fz;if(a<55||a>bd||Math.abs(-dx*fz+dz*fx)>9||Math.abs(angDiff(c.ya,B.ya))>.6||c.v<2)continue;bd=a;q=c}if(!q){OLY.t=15;return}
+  OLY.c=q;OLY.tip=1-OLY.tip;OLY.b0=T.t;OLY.gec=0;q.oly=1;if(OLY.tip&&CARS.truck){OLY.s={k:q.k,L:q.L,w:q.w};q.k='truck';q.L=CARS.truck.l;q.w=CARS.truck.w}
+  if(typeof tlzAc==='function'&&typeof TLZ!=='undefined'&&!TLZ.L.length)tlzAc([['Merkez',OLY.tip?'Merkezden bölgedeki araçlara: güzergâhta yol çalışması var, bir şerit kapalı. Yavaşlayın, dikkatli geçin.':'Merkezden bölgedeki araçlara: ileride kaza yapmış bir araç var, şerit kapalı. Yavaşlayın, yanından dikkatli geçin.']]);return}
+ const c=OLY.c,dx=c.x-B.x,dz=c.z-B.z,d=Math.hypot(dx,dz);if(c.hide||!c.oly||T.t>OLY.b0+95||d>280){olyBit();return}c.v=0;c.dort=1;
+ if(d<17&&!OLY.gec){OLY.gec=1;if(v>12.5){G.rep=clamp(G.rep-1,0,100);toast((OLY.tip?'Yol çalışmasının':'Kaza yerinin')+' yanından hızlı geçtin. −1 itibar','bad')}else addXP(2)}});
+YD.push((cm,ds)=>{const c=OLY.c;if(!c||c.hide||ds(c.x,c.z)>170)return;if(!OLY.koni){OLY.koni=mkMesh('olykoni',b=>{b.c(0xe8641a,MAT.PLA).cyl(0,0,0,.15,.44,10,.035);b.c(0xf4f4f0,MAT.PLA).cyl(0,.2,0,.098,.09,10,.075);b.c(0x1c1e20,MAT.PLA).box(0,.012,0,.36,.024,.36)});const r=RNG(41);OLY.L=[randLook(r),randLook(r)]}
+ const f=[-Math.sin(c.ya),-Math.cos(c.ya)],r=[Math.cos(c.ya),-Math.sin(c.ya)],h=(c.L||4.5)/2,K=(a,b)=>dynP(OLY.koni,M4.trs(c.x+f[0]*a+r[0]*b,.0,c.z+f[1]*a+r[1]*b,0));
+ for(const a of[-h-5,-h-10,-h-15])K(a,0);
+ if(OLY.tip){for(let i=0;i<4;i++)K(-h+i*h*.66,-1.5);for(let i=0;i<2;i++){const p=OLY.L[i],a=h+1.6+i*1.5,b=.3-i*.7;poseOf(p,i?'idle':'crouch',T.t*2+i);hum(p,M4.trs(c.x+f[0]*a+r[0]*b,.15,c.z+f[1]*a+r[1]*b,c.ya+(i?2.2:.4),0,0,p.sc||1))}}
+ else if(typeof dumanP==='function')for(let i=0;i<3;i++){const u=(T.t*.5+i*.33)%1;dumanP(c.x+f[0]*(h-.5),1.05+u*1.6,c.z+f[1]*(h-.5),.45+u*.9,.3*(1-u),DMT[2],i*11)}});
+// ---- yıkama: köpük ve su damlaları ----
+function ykKopuk(){if($('ykKp'))return;const e=document.createElement('div');e.id='ykKp';let h='';for(let i=0;i<34;i++){const s=14+Math.random()*46;h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(1.5+Math.random()*.9).toFixed(2)}s"></i>`}for(let i=0;i<40;i++)h+=`<u style="left:${Math.random()*100}%;animation-delay:${(.9+Math.random()*1.2).toFixed(2)}s"></u>`;e.innerHTML=h;document.body.append(e);Snd.burst('highpass',2400,4600,1.7,.05);setTimeout(()=>Snd.burst('highpass',3000,1800,1,.04),1100);setTimeout(()=>e.remove(),3200)}
+{const w0=DO.wash;if(w0)DO.wash=function(id){const b=G.fleet.find(q=>q.id===id),c0=b?b.clean:100,r=w0.apply(this,arguments);if(b&&b.clean>c0)ykKopuk();return r};
+ const s=document.createElement('style');s.textContent='#ykKp{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}#ykKp i{position:absolute;bottom:-70px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 18%,#ffffffc8 30%,#dff1ffa0 62%,#bfe2ff40 100%);box-shadow:inset 0 0 0 1px #ffffff90;animation:ykK 2s ease-out forwards}#ykKp u{position:absolute;top:-30px;width:2px;height:22px;border-radius:2px;background:linear-gradient(#bfe6ff00,#cfeaffd0);animation:ykD .7s linear forwards}@keyframes ykK{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}75%{opacity:.95}100%{transform:translateY(-78vh) scale(1.15);opacity:0}}@keyframes ykD{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(112vh);opacity:.7}}';document.head.append(s)}
+// ---- dikiz aynası: eğim ve yön ayarı ----
+{const a0=arkaGor;arkaGor=function(){const r=a0(),e=G.set.ayE|0,s=G.set.ayS|0;if(e||s){const g=B.geo,z=zrT(g)+.18,y=clamp((g.H||g.S.H||3)*.74,1.55,2.5);r.at=b2w(s*2.6,y-1.15+e*.9,z+13).slice(0,3)}return r}}
+Object.assign(DO,{ayE(){G.set.ayE=(G.set.ayE|0)>=1?-1:(G.set.ayE|0)+1;keep()},ayS(){G.set.ayS=(G.set.ayS|0)>=1?-1:(G.set.ayS|0)+1;keep()},
+ // ---- şehirler arası: bilet kontrolü (sefer başına bir kez, araç dururken) ----
+ bltK(){if(!HW.on)return;if(Math.abs(B.v)>.5)return toast('Bilet kontrolü için önce aracı durdur.','bad');if(HW.blt)return toast('Bu seferde biletleri kontrol ettin.');HW.blt=1;const n=G.pax&&G.pax.in?G.pax.in.length:0,k=n>6?Math.floor(Math.random()*3):0;closeMenuQ();if(k){money('Bilet kontrolü',k*180);G.rep=clamp(G.rep+1,0,100);toast(`Biletler kontrol edildi: ${n} yolcu, ${k} biletsiz yolcuya bilet kesildi.`,'ok')}else toast(`Biletler kontrol edildi: ${n} yolcu, hepsi biletli.`,'ok');addXP(4)}});
+{const m0=VW.mola;VW.mola=()=>{let h=m0();if(HW.on&&!HW.blt){const i=h.indexOf('<div class="tls">');if(i>=0)h=h.slice(0,i+17)+tile('','map','Bilet kontrolü','Araç dururken biletlere bak',0,'bltK')+h.slice(i+17)}return h}}
+{const a0=VW.ayar;VW.ayar=()=>{const h=a0(),i=h.indexOf('<div class="cd"><div class="hd"><b>Direksiyon türü');if(i<0)return h;return h.slice(0,i)+`<div class="cd"><div class="hd"><b>Dikiz aynası eğimi</b>${B1('ayE','',['Aşağı','Orta','Yukarı'][(G.set.ayE|0)+1])}</div><div class="hd efs"><span>Dikiz aynası yönü</span>${B1('ayS','',['Sola','Orta','Sağa'][(G.set.ayS|0)+1])}</div></div>`+h.slice(i)}}
+{const h0=hwStart;hwStart=function(D,r){HW.blt=0;return h0(D,r)}}
 
 </script><script>/* web.js */
 // ---------- Ana ekran sürümü: kurulum adımları, ekran uyanık kalsın, oyun içi YouTube penceresi ----------
