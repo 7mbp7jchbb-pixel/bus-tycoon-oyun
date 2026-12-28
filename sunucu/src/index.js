@@ -43,7 +43,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: basliklar(k) });
     if (yol === '/') return new Response('Ultimate City Bus Tycoon 3D ortak sunucu ' + SURUM + '\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     if (yol === '/favicon.ico') return new Response(null, { status: 204 });
-    if (!k.ok && !(yol === '/durum' && req.method === 'GET')) return yanit({ hata: 'kaynak' }, 403);
+    if (!k.ok && !((yol === '/durum' || yol === '/odalar') && req.method === 'GET')) return yanit({ hata: 'kaynak' }, 403);
     const r = new Request(req);
     r.headers.set('x-ip', req.headers.get('CF-Connecting-IP') || '');
     let y;
