@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="29.12 15:25";window.__kayit=null</script>
+<script>window.__web="29.12 16:10";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -10591,7 +10591,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='77',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='78',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -15247,6 +15247,58 @@ function dnRota(id){const g=new Map([[CITY.id,null]]),Q=[CITY.id];while(Q.length
  dnO(id){const g=byKapi().find(q=>q.id===id);if(!g)return toast('Bu yöne çıkış yok, hemen git düğmesini kullan.','bad',1);const p=edgePt(g.i,g.j,g.d,50,4.2);mapClose();if(isHub())DO.gez();else if(G.mode==='walk')toast('Önce aracına bin, sonra yeşil tabelaya sür.','',1);mkSet({x:p[0],z:p[1],n:cityOf(id).n+' yolu',t:'Otoban girişi',k:'brl'})}})}
 {const h0=$('hme').onclick;$('hme').onclick=()=>{const b=HW.on&&dnBen();if(b)HT.to=[b.p[0],b.p[1],Math.max(HT.s,.06)];else h0()}}
 {const s=document.createElement('style');s.textContent='#hrt.otb :is(#hsf,#hsd){display:none!important}';document.head.append(s)}
+
+</script><script>/* menu4.js */
+// ---------- Toplu menü: beş ana başlık, her sayfa birkaç bölüme ayrılır, "Ne nerede?" ile her şey aranır. Hiçbir düğme silinmez; bölümü belli olmayan en alta geçer ----------
+'use strict';
+const M4B={g_sirket:[['Araçlarım',['magaza','filo','hrdGo:','garaj']],['Hat ve ekip',['hatlar','personel','muavin','canli']],['Para ve büyüme',['finans','borsa','g_sehir','ynGo:fuar','marka']]],
+ g_hayat:[['Ben',['kar:','gorev','araba','kolek','paket']],['Ev ve aile',['evim:','koyGo:','aile','kopek']],['Şehirde',['baskan','kofM:','yolcu','ozg']],['Arkadaşlarla',['beraber','arkadas']]],
+ mola:[['',['mapO:','g_is','hub:','ayar','bul','skip:','dmX:']],['Diğer',[]]]},
+ M4Y=[['yolcu','Yolcu işleri',['koyhat','takim','turne','kaplica','findik','dugun','asker','pazar']],['gorev','Sürüş görevleri',['taksi','itfaiye','cekici','sel','kure','yokus','ucurum','metro','feribot','vapur']],['gez','Gez ve eğlen',['kahve','carsi','cami','muzik','saha','oto','kamp','tatil','mik']],['sirket','Araç ve şirket',['hurda','tasarla','fuar','nikah']],['hikaye','Hikâye ve aile',['umut','aile','kopek']]],
+ MN4={y:'yolcu',q:'',l:null};
+if(typeof AMI==='object')TI.fir2=AMI.ayar;Object.assign(TI,{bul:'M10.500 17a6.500 6.500 0 1 0 0-13a6.500 6.500 0 0 0 0 13M15.500 15.500L21 21'});
+HTAB.splice(0,HTAB.length,['hub','Garaj'],['g_is','İşler'],['harita','Harita'],['g_sirket','Şirket'],['g_hayat','Hayatım']);
+NI.g_hayat=TI.kisi||NI.g_hayat;PG.g_hayat=['Hayatım'];PAR.bul='';delete PAR.bul;PG.bul=['Ne nerede?'];
+// ---- bölümlere ayır ----
+const m4Ad=e=>e.dataset.p||(e.dataset.m||'')+':'+(e.dataset.v||'');
+function m4Bol(){const B_=M4B[tab],m=$('mb');if(!B_)return;const T_=[...m.querySelectorAll('.tls')],L=T_.flatMap(t=>[...t.children]);if(!L.length)return;const y=T_[0],kul=new Set(),kap=document.createElement('div');kap.className='m4k';if(tab==='g_hayat')m.prepend(kap);else y.before(kap);
+ const koy=(ad,E_)=>{if(!E_.length)return;if(ad){const h=document.createElement('h3');h.textContent=ad;kap.append(h)}const d=document.createElement('div');d.className='tls';d.append(...E_);kap.append(d)};
+ for(const[ad,K]of B_){const E_=K.map(k=>L.find(e=>m4Ad(e)===k&&!kul.has(e))).filter(Boolean);E_.forEach(e=>kul.add(e));if(ad!=='Diğer')koy(ad,E_)}koy('Diğer',L.filter(e=>!kul.has(e)));for(const t of T_)t.remove()}
+// ---- etkinlikler: türüne göre, açılanlar önde ----
+function m4Yeni(){const top=VW0y(),i=top.indexOf('<div class="cd"><div class="op"'),bas=i>0?top.slice(0,i):'',d=document.createElement('div');d.innerHTML=i>=0?top.slice(i):top;const E_=[...d.querySelectorAll('.op')],ad=new Map(YN.map((q,n)=>[q[0],E_[n]])),bil=new Set(M4Y.flatMap(g=>g[2])),art=YN.map(q=>q[0]).filter(k=>!bil.has(k)),G_=M4Y.map(g=>g[0]==='hikaye'?[g[0],g[1],[...g[2],...art]]:g),lv=k=>YN.find(q=>q[0]===k)[2];
+ const s=G_.find(g=>g[0]===MN4.y)||G_[0],L=s[2].filter(k=>ad.get(k)).sort((a,b)=>(lv(a)>G.lvl)-(lv(b)>G.lvl)||(lv(a)>G.lvl?lv(a)-lv(b):0));
+ return`<div class="ch m4y">${G_.map(g=>`<button class="${s===g?'on':''}" data-m="m4y" data-v="${g[0]}">${g[1]}</button>`).join('')}</div><div class="cd">${L.map(k=>ad.get(k).outerHTML).join('')}</div>${bas}`}
+const VW0y=VW.yeni;VW.yeni=()=>m4Yeni();DO.m4y=k=>{MN4.y=k;const x=$('mb').querySelector('.m4y'),s=x?x.scrollLeft:0;draw();const y=$('mb').querySelector('.m4y');if(y)y.scrollLeft=s};
+// ---- iş panosu: önce "ne süreceksin?" ----
+{const v0=VW.g_is;VW.g_is=()=>{let h=v0();h=h.replace(/(data-v="yeni">)Yeni işler/,'$1Yeni').replace(/(data-v="aktif">)Aktif/,'$1Aldıklarım').replace(/(data-v="etk">)Etkinlik/,'$1Etkinlikler');const i=h.startsWith('<div class="ch isc">')?h.indexOf('</div>')+6:0;
+  if(pnT==='yeni'){const k=(m,v,s,n,t,c)=>`<button ${m==='p'?`data-p="${v}"`:`data-m="${m}" data-v="${v}"`} style="--c:${c}"><svg viewBox="0 0 24 24"><path d="${s}"/></svg><b>${n}</b><small>${t}</small></button>`;h=h.slice(0,i)+`<div class="m4s">${k('p','dolmus',TI.dol,'Dolmuş','El kaldıranı al','#b98500')}${k('pnt','hat',TI.bus||NI.galeri,'Şehir hattı','Duraklı sefer','#2f6fb8')}${k('p','uzun',TI.yol,'Uzun yol','Şehirler arası','#0f8a4a')}${k('p','tramvay',TI.tram,'Tramvay','Rayda sür','#a8374a')}${k('pnt','etk',TI.yld,'Etkinlikler','Özel görevler','#7a5af0')}</div><h3>Seni bekleyen işler</h3>`+h.slice(i)}
+  else if(pnT==='etk')h=h.slice(0,i)+m4Yeni();return h}}
+// ---- Ne nerede? ----
+const m4Sd=s=>s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'}[c]));
+function m4Lis(){const L=[],ek=(n,t,y,f,a='')=>L.push({n,t,y,f,s:m4Sd(n+' '+t+' '+a)}),sf=k=>()=>{tab=k;draw();$('mb').scrollTop=0},mp=k=>()=>{closeMenu();mapOpen();if(HT.on&&k)hsSec(k)},ay=k=>()=>{MN.ay=k;sf('ayar')()};
+ const AL={magaza:'satın al yeni otobüs dolmuş araç',filo:'tamir yakıt bakım sat',garaj:'büyüt arsa yıkama',finans:'para gelir gider kredi sözleşme',personel:'şoför işe al',marka:'isim logo renk',gorev:'ödül günlük',araba:'motor otomobil',beraber:'online arkadaş',arkadas:'kart online'};
+ for(const[p,ad]of[['g_sirket','Şirket'],['g_hayat','Hayatım']]){const d=document.createElement('div');d.innerHTML=VW[p]();for(const e of d.querySelectorAll('.tl')){const k=m4Ad(e),b=(M4B[p].find(q=>q[1].includes(k))||[''])[0];ek(e.querySelector('b').textContent,e.querySelector('span').textContent,ad+(b?' › '+b:''),e.dataset.p?sf(e.dataset.p):()=>DO[e.dataset.m](e.dataset.v||''),AL[k]||'')}}
+ ek('Dolmuş sür','El kaldıranı topla','İşler',sf('dolmus'),'minibüs');ek('Şehir hattı sür','Duraktan durağa','İşler',()=>{pnT='hat';sf('g_is')()},'otobüs belediye sefer');ek('Uzun yol','Şehirler arası sefer','İşler',sf('uzun'),'otoban otogar karasu');ek('Tramvay','Rayda sür','İşler',sf('tramvay'));ek('Günün seferi','Herkes aynı seferi yapar','İşler',sf('gns'));
+ for(const q of YN){const g=M4Y.find(g=>g[2].includes(q[0])),ok=G.lvl>=q[2];ek(q[1],ok?q[4]:`Seviye ${q[2]} olunca açılır`,'İşler › Etkinlikler › '+(g?g[1]:'Hikâye ve aile'),()=>{if(ok&&YG[q[0]])DO.ynGo(q[0]);else{MN4.y=g?g[0]:'hikaye';sf('yeni')()}},q[4]+({kahve:' tavla çay okey',cami:' namaz abdest',carsi:' berber kıyafet',mik:' konuş anons'}[q[0]]||''))}
+ ek('Modifiye','Renk, kılıf, jant, ışık, hava süspansiyon','Garaj › Modifiye',()=>{const b=G.fleet.find(b=>b.id===G.act)||G.fleet[0];b?atoGo(b):toast('Önce bir araç al.','bad',1)},'boya koltuk perde neon korna plaka tüning');
+ ek('Şehirler ve otoban','İl aç, haritana ekle, otobana çık','Harita',mp('sehir'),'sakarya bursa ankara izmir trabzon antalya erzurum gaziantep il');ek('Akaryakıt','En yakın benzinlik','Harita',mp('yakit'),'yakıt benzin mazot depo');ek('Tamirci','En yakın tamirhane','Harita',mp('tamir'),'usta arıza sanayi motor fren');ek('Duraklar','Bütün otobüs durakları','Harita',mp('durak'));ek('Çarşı ve yemek','Dükkân, avm, köfte','Harita',mp('alis'),'bakkal sigara simit market');ek('Gezilecek yerler','Simge yapılar, sahil, stadyum','Harita',mp('gezi'),'galata ayasofya');
+ ek('Görüntü ayarları','Grafik, kasma, ısınma, tam ekran','Ayarlar',ay('gor'),'ultra düşük fps donma');ek('Sürüş ayarları','Direksiyon, eğme, vites, düğmeler','Ayarlar',ay('sur'),'kolay kamera');ek('Ses ayarları','Motor, korna, konuşma, radyo','Ayarlar',ay('ses'),'müzik');ek('Oyun ayarları','Hava, mevsim, bildirim','Ayarlar',ay('oyun'),'kar yağmur');ek('Kayıt','Kaydı taşı, kodla getir','Ayarlar',ay('kyt'),'silindi telefon değiştir');const tk=new Map();for(const e of L)if(tk.has(e.n))tk.get(e.n).s+=' '+e.s;else tk.set(e.n,e);return[...tk.values()].sort((a,b)=>a.n.localeCompare(b.n,'tr'))}
+function m4Ls(){const q=m4Sd(MN4.q.trim()).split(/\s+/).filter(Boolean),L=MN4.l.map((e,i)=>[e,i]).filter(([e])=>q.every(k=>e.s.includes(k)));if(q.length)L.sort((a,b)=>m4Sd(b[0].n).startsWith(q[0])-m4Sd(a[0].n).startsWith(q[0]));return L.map(([e,i])=>`<button class="m4b" data-m="m4g" data-v="${i}"><b>${esc(e.n)}</b><small>${esc(e.t)}</small><em>${esc(e.y)}</em></button>`).join('')||'<p class="bos">Bulamadım. Başka bir kelime dene.</p>'}
+VW.bul=()=>{MN4.l=m4Lis();return`<input id="m4i" type="text" placeholder="Ara: yakıt, tavla, koltuk…" value="${esc(MN4.q)}" autocomplete="off" aria-label="Oyunda ara"><div id="m4l">${m4Ls()}</div>`};
+$('mb').addEventListener('input',e=>{if(e.target.id==='m4i'){MN4.q=e.target.value;$('m4l').innerHTML=m4Ls()}});
+DO.m4g=i=>{const e=MN4.l&&MN4.l[+i];MN4.q='';if(document.activeElement)document.activeElement.blur();if(e)e.f()};
+{const b=document.createElement('button');b.id='mbl';b.type='button';b.setAttribute('aria-label','Ne nerede?');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${TI.bul}"/></svg>`;b.onclick=()=>{Snd.start();Snd.click();if(tab==='bul')return;MN4.q='';MN4.o=tab;openMenu('bul')};$('mx').before(b)}
+{const m0=VW.mola;VW.mola=()=>m0().replace(TI.fir+'"/></svg><b>Ayarlar',(TI.fir2||TI.fir)+'"/></svg><b>Ayarlar').replace('</div><div class="cd"',tile('bul','bul','Ne nerede?','Aradığını bul')+'</div><div class="cd"')}
+{const d0=draw;draw=function(){d0();$('mbl').hidden=tab==='bul'||tab==='mola';m4Bol()}}
+{const s=document.createElement('style');s.textContent=`#hub .nav,#menu .nav{grid-template-columns:repeat(5,1fr)!important}#mbl{width:44px;height:44px;flex:none;border-radius:13px;background:var(--k2);color:var(--tmi);display:grid;place-items:center;margin-right:8px}#mbl[hidden]{display:none}#mbl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+body:not(.ls) #menu:has(#mk:not([hidden])) #mbl{display:none}#menu.msr #mb .tl{display:flex!important;flex-direction:row!important;gap:12px;text-align:left;align-items:center;min-height:54px!important}#menu.msr #mb .tl svg{width:36px!important;height:36px!important;padding:8px!important}#menu.msr #mb .tl span{display:none}#menu.msr #mb .tl b{align-self:center;margin:0}#menu #mb .m4k>h3{font:600 15px/1.2 Barlow,sans-serif}
+.m4k>h3{margin:16px 0 2px;font-size:15px;color:var(--mut)}.m4k>h3:first-child{margin-top:4px}
+.m4s{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 4px}.m4s button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:86px;padding:9px 4px;border-radius:14px;background:var(--k1);box-shadow:inset 0 3px 0 var(--c),var(--kn);color:var(--ink);text-align:center}.m4s svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.m4s b{font:700 17px/1.05 "Barlow Condensed",sans-serif}.m4s small{font-size:11.5px;line-height:1.15;color:var(--mut)}body:not(.ls) .m4s{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m4y{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.m4y::-webkit-scrollbar{display:none}.m4y button{flex:none;white-space:nowrap}
+#m4i{width:100%;height:48px;border-radius:14px;padding:0 14px;font-size:17px;margin:2px 0 10px;background:var(--k2);color:var(--ink);border:0}
+.m4b{display:grid;grid-template-columns:1fr auto;gap:1px 12px;width:100%;text-align:left;padding:10px 4px;background:none;color:var(--ink);border-bottom:1px solid var(--cz)}.m4b b{font:600 16.5px/1.15 Barlow,sans-serif}.m4b small{grid-row:2;font-size:13.5px;color:var(--mut)}.m4b em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:12.5px;color:var(--tmi);text-align:right;max-width:150px}`;document.head.append(s)}
+// alt sıradan kalkan Galeri, kısayolunu değiştirmemiş oyuncuda ana ekranda durur
+{const h0=hubUI;hubUI=function(){const q=mnS();if(!q.m4){q.m4=1;if(q.ks&&q.ks.join()==='gun,dolmus,hurda')q.ks=['gun','dolmus','galeri']}return h0.apply(this,arguments)}}
 
 </script><script>/* web.js */
 // ---------- Ana ekran sürümü: kurulum adımları, ekran uyanık kalsın, oyun içi YouTube penceresi ----------
