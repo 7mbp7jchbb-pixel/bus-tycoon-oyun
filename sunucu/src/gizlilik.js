@@ -1,0 +1,130 @@
+// Gizlilik politikası sayfası: /gizlilik adresinde herkese açık durur. Oyunun yolladığı bilgi değişirse bu metin de değişir.
+const TR = `
+<h1>Gizlilik Politikası</h1>
+<p class="k">Ultimate City Bus Tycoon 3D · Geliştirici: Pusat Games<br>Yürürlük: 30 Aralık 2026</p>
+<p>Oyun senden ad, telefon numarası, e-posta, konum izni, rehber, kamera ya da mikrofon istemez. Hesap açılmaz. Hangi bilginin nereye gittiği aşağıda tek tek yazıyor.</p>
+<h2 class="oz">Kısaca</h2>
+<div class="tb"><table>
+<thead><tr><th>Bilgi</th><th>Neden</th><th>Ne kadar kalır</th></tr></thead>
+<tbody>
+<tr><td>Hata ve hız kaydı: telefon modeli, kare hızı</td><td>Donmayı düzeltmek</td><td>45 gün. Kapatabilirsin.</td></tr>
+<tr><td>Hata bildirimi: mesajın, ekran resmi</td><td>Sorununu çözmek</td><td>En çok 180 gün</td></tr>
+<tr><td>Online oda: görünen ad, oyundaki yerin</td><td>Birlikte sürmek</td><td>Odadan çıkınca silinir</td></tr>
+<tr><td>Reklam: IP adresi, reklam kimliği</td><td>Google AdMob’un reklam göstermesi</td><td>Google’ın kurallarına göre</td></tr>
+<tr><td>Satın alma: hangi ürün</td><td>Aldığını sana vermek</td><td>Google Play’de</td></tr>
+</tbody></table></div>
+<p>Bilgini satmayız. Online oda, reklam ve hata bildirimi yalnız sen istersen çalışır.</p>
+<h2>1. Telefonunda kalanlar</h2>
+<p>İlerlemen, ayarların, şirketine verdiğin ad ve kaptanının görünüşü yalnız telefonunda durur. Telefonunun yedeklemesi açıksa Google bunları kendi hesabına yedekleyebilir. Oyunu silince telefondaki kayıt da silinir.</p>
+<h2>2. Hata ve hız kayıtları</h2>
+<p>Oyun donarsa, yavaşlarsa ya da hata verirse düzeltebilmemiz için sunucumuza şunlar gelir: oyunun sürümü, telefonun modeli ve Android sürümü, grafik işlemcisinin adı, ekran boyutu, kare hızı, bellek kullanımı, oyunun hangi bölümünde olduğun, hatanın metni ve bağlandığın ülke. Yanına her açılışta değişen rastgele bir sayı eklenir; bu sayı seni ya da telefonunu tanıtmaz.</p>
+<p>IP adresin bu kayıtlara yazılmaz. Aşırı isteği önlemek için sunucunun geçici belleğinde kısa süre tutulur.</p>
+<p>Kayıtlar 45 gün sonra silinir. Kapatmak için: <b>Ayarlar → Hata kayıtları</b>.</p>
+<h2>3. Hata bildir</h2>
+<p>“Hata bildir” sayfasında <b>Gönder</b> dersen yazdığın mesaj, sayfada gördüğün ekran resmi ve telefonunun teknik bilgileri bize gelir. Göndermediğin sürece hiçbir şey gitmez. Bildirimler en geç 180 gün sonra silinir.</p>
+<h2>4. Birlikte sür (internetten oynama)</h2>
+<p>Yalnız sen bir odaya girersen çalışır. Odadaki oyunculara seçtiğin görünen ad, şirketinin ve hattının adı, seviyen, aracının görünüşü ve oyundaki yerin gider. Yazışma ve sesli konuşma yoktur. Bu bilgiler saklanmaz, odadan çıkınca silinir.</p>
+<p>Kötüye kullanımı önlemek için oyun telefonunda rastgele bir numara üretir. Sunucu bunu geri çevrilemeyen kısa bir koda dönüştürür. Bir oyuncu şikâyet edilirse görünen adı, bu kod ve tarih saklanır (en çok son 100 şikâyet). Odalardan uzaklaştırılan oyuncunun kodu süresi dolana kadar, en çok bir yıl tutulur.</p>
+<h2>5. Reklamlar</h2>
+<p>Reklam yalnız sen “İzle” dersen gösterilir; izlemeden de oyunun tamamı oynanır. Reklamları Google AdMob gösterir. Google bunun için IP adresini (yaklaşık konum buradan tahmin edilebilir), reklam kimliğini ve başka cihaz kimliklerini, reklama dokunma gibi etkileşimleri ve uygulamanın çalışma bilgilerini alır; reklam göstermek, ölçmek ve sahteciliği önlemek için kullanır. Yasanın gerektirdiği ülkelerde reklamdan önce iznin sorulur.</p>
+<p>Reklam kimliğini telefonunun ayarlarından sıfırlayabilir ya da silebilirsin. Google’ın açıklaması: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+<h2>6. Satın alma</h2>
+<p>Ödemeyi Google Play alır. Kart bilgini biz görmeyiz. Google bize yalnız hangi ürünün satın alındığını bildirir.</p>
+<h2>7. Bilgiler kiminle paylaşılır</h2>
+<p>Bilgilerini satmayız. Sunucularımız Cloudflare’dadır; Cloudflare bilgileri bizim adımıza saklar. Reklamda Google AdMob, ödemede Google Play yer alır. Yasa zorunlu tutarsa yetkili makama bilgi verilir. Bu şirketlerin sunucuları Türkiye dışında olabilir.</p>
+<h2>8. Güvenlik</h2>
+<p>Oyunla sunucularımız arasındaki bağlantı şifrelidir. Kayıtlara yalnız geliştirici ulaşır.</p>
+<h2>9. Çocuklar</h2>
+<p>Oyun 13 yaş ve üzeri içindir. 13 yaşından küçük birinin bilgisinin bize geldiğini öğrenirsek sileriz. Anne ve babalar aşağıdaki adrese yazabilir.</p>
+<h2>10. Hakların</h2>
+<p>Bizde hangi bilginin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine karşı çıkabilirsin (6698 sayılı Kanun’un 11. maddesi ve GDPR). Bize e-posta yaz, en geç 30 gün içinde yanıtlarız. Hata kayıtları seni tanıtmadığı için hangisinin sana ait olduğunu bulmamız gerekir; telefon modelini ve yaklaşık tarihi de yaz.</p>
+<p>Hata kayıtlarını oyunu çalışır tutmak için (meşru menfaat), internetten oynamayı senin isteğinle, reklamları gereken ülkelerde iznine dayanarak işleriz.</p>
+<h2>11. Değişiklikler</h2>
+<p>Bu metin değişirse yukarıdaki tarih yenilenir. Önemli bir değişiklik olursa oyunda haber veririz.</p>
+<h2>12. İletişim</h2>
+<p>Pusat Games · <a href="mailto:pusatgames.studio@gmail.com">pusatgames.studio@gmail.com</a></p>`;
+
+const EN = `
+<h1>Privacy Policy</h1>
+<p class="k">Ultimate City Bus Tycoon 3D · Developer: Pusat Games<br>Effective: 30 December 2026</p>
+<p>The game does not ask for your name, phone number, email, location permission, contacts, camera or microphone. There is no account. Below is exactly what goes where.</p>
+<h2 class="oz">In short</h2>
+<div class="tb"><table>
+<thead><tr><th>Information</th><th>Why</th><th>How long</th></tr></thead>
+<tbody>
+<tr><td>Error and speed log: phone model, frame rate</td><td>To fix freezes</td><td>45 days. You can switch it off.</td></tr>
+<tr><td>Problem report: your message, screenshot</td><td>To solve your problem</td><td>180 days at most</td></tr>
+<tr><td>Online room: display name, position in the game</td><td>To drive together</td><td>Erased when you leave</td></tr>
+<tr><td>Ads: IP address, advertising ID</td><td>So Google AdMob can show an ad</td><td>Under Google’s rules</td></tr>
+<tr><td>Purchases: which product</td><td>To give you what you bought</td><td>On Google Play</td></tr>
+</tbody></table></div>
+<p>We do not sell your information. Online rooms, ads and problem reports work only if you choose them.</p>
+<h2>1. What stays on your phone</h2>
+<p>Your progress, settings, company name and the look of your driver stay on your phone only. If backup is switched on, Google may back them up to your own account. Deleting the game deletes the copy on the phone.</p>
+<h2>2. Error and speed logs</h2>
+<p>If the game freezes, slows down or fails, our server receives: game version, phone model and Android version, graphics chip name, screen size, frame rate, memory use, the part of the game you were in, the error text and the country you connect from. A random number that changes at every launch is added; it does not identify you or your phone.</p>
+<p>Your IP address is not written to these logs. It is held briefly in the server’s temporary memory to stop excessive requests.</p>
+<p>Logs are deleted after 45 days. To switch them off: <b>Settings → Error logs</b>.</p>
+<h2>3. Report a problem</h2>
+<p>If you press <b>Send</b> on the “Report a problem” page, we receive your message, the screenshot shown on that page and technical details of your phone. Nothing is sent unless you press Send. Reports are deleted after 180 days at the latest.</p>
+<h2>4. Drive together (online play)</h2>
+<p>This works only if you enter a room. Players in the room receive the display name you chose, your company and route name, your level, the look of your vehicle and your position in the game. There is no text or voice chat. This information is not stored and is erased when you leave the room.</p>
+<p>To prevent abuse, the game creates a random number on your phone. The server turns it into a short code that cannot be reversed. If a player is reported, the display name, this code and the date are kept (the last 100 reports at most). The code of a player removed from rooms is kept until the removal ends, one year at most.</p>
+<h2>5. Ads</h2>
+<p>An ad is shown only if you choose to watch it; the whole game can be played without ads. Ads are provided by Google AdMob. For this, Google receives your IP address (which can be used to estimate a general location), advertising ID and other device identifiers, interactions such as taps on an ad, and diagnostic information about the app, and uses them to show and measure ads and prevent fraud. Where the law requires it, you are asked for consent before an ad.</p>
+<p>You can reset or delete your advertising ID in your phone settings. More from Google: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+<h2>6. Purchases</h2>
+<p>Google Play handles payment. We never see your card details. Google only tells us which product was bought.</p>
+<h2>7. Who receives the information</h2>
+<p>We do not sell your information. Our servers run on Cloudflare, which stores the information on our behalf. Google AdMob is involved in ads and Google Play in payments. Information is given to authorities if the law requires it. The servers of these companies may be outside your country.</p>
+<h2>8. Security</h2>
+<p>The connection between the game and our servers is encrypted. Only the developer can access the logs.</p>
+<h2>9. Children</h2>
+<p>The game is for ages 13 and over. If we learn that we have received information from a child under 13, we delete it. Parents can write to the address below.</p>
+<h2>10. Your rights</h2>
+<p>You can ask what information we hold, ask for it to be corrected or deleted, and object to its use (GDPR and Turkish Law No. 6698). Write to us by email; we answer within 30 days. As error logs do not identify you, please include your phone model and the approximate date so that we can find yours.</p>
+<p>We process error logs to keep the game working (legitimate interest), online play at your request, and ads based on your consent where required.</p>
+<h2>11. Changes</h2>
+<p>If this text changes, the date above is updated. We announce important changes in the game.</p>
+<h2>12. Contact</h2>
+<p>Pusat Games · <a href="mailto:pusatgames.studio@gmail.com">pusatgames.studio@gmail.com</a></p>`;
+
+export const GIZLILIK = `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik Politikası (Privacy Policy) · Ultimate City Bus Tycoon 3D · Pusat Games</title>
+<style>
+:root{color-scheme:light dark;--z:#fbfaf7;--y:#1d2327;--s:#5c676e;--c:#e2ddd2;--b:#0b5f8a}
+@media (prefers-color-scheme:dark){:root{--z:#14181b;--y:#e8ecee;--s:#9aa6ad;--c:#2c3439;--b:#7cc4ea}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--z);color:var(--y);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+nav{display:flex;gap:1.1rem;padding-bottom:.9rem;border-bottom:1px solid var(--c)}
+nav a{padding:.45rem 0;font-weight:600}
+h1{font-size:1.75rem;line-height:1.2;margin:1.6rem 0 .4rem;text-wrap:balance}
+h2{font-size:1.12rem;line-height:1.35;margin:1.7rem 0 .35rem}
+p{margin:.45rem 0}
+.k{color:var(--s)}
+a{color:var(--b);overflow-wrap:anywhere}
+section+section{margin-top:2.6rem;border-top:1px solid var(--c)}
+.tb{overflow-x:auto;margin:.6rem 0 .8rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:.6rem .7rem .6rem 0;border-bottom:1px solid var(--c)}
+th:last-child,td:last-child{padding-right:0}
+th{color:var(--s);font-weight:600}
+td:first-child{width:42%}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Dil / Language"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+<section id="tr" lang="tr">${TR}
+</section>
+<section id="en" lang="en">${EN}
+</section>
+</main>
+</body>
+</html>
+`;

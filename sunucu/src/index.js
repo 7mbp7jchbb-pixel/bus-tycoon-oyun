@@ -1,8 +1,9 @@
 // Ultimate City Bus Tycoon 3D: ortak şehir sunucusu
 // Cloudflare Worker + tek bir Durable Object. Oyuncuların konumu yalnızca bellekte durur,
 // bağlantı kapanınca silinir. Kalıcı tutulanlar: davet kodları, kilit ayarı, şikâyetler, yasaklar;
-// ayrıca D1'de hata ve hız kayıtları (45 gün) ile oyuncuların yazdığı bildirimler.
+// ayrıca D1'de hata ve hız kayıtları (45 gün) ile oyuncuların yazdığı bildirimler (180 gün).
 import { DurableObject } from 'cloudflare:workers';
+import { GIZLILIK } from './gizlilik.js';
 
 const SURUM = 1;
 const ODA_KISI = 16;   // bir odada en çok oyuncu
@@ -67,7 +68,7 @@ async function gunluk(req, env, yol) {
   const P = env.GUNLUK.prepare('INSERT INTO kayit(t,s,k,o,c,p,g,r,f,f1,b,y,m,w,u) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
   const is = L.filter(q => q && typeof q === 'object').map(q => P.bind(t, sayi(g.s, 0, 99999), yazi(q.k, 12), yazi(g.o, 16), yazi(g.c, 60), yazi(g.p, 40), yazi(g.g, 70), yazi(q.r, 40), sayi(q.f, 0, 500), sayi(q.f1, 0, 60000), sayi(q.b, 0, 65536), yazi(q.y, 40), yazi(q.m, 400), yazi(g.w, 24), u));
   if (!is.length) return yanit({ hata: 'bicim' }, 400);
-  if (t - GN.t > 6 * 3600e3) { GN.t = t; is.push(env.GUNLUK.prepare('DELETE FROM kayit WHERE t<?').bind(t - 45 * 86400e3)) }
+  if (t - GN.t > 6 * 3600e3) { GN.t = t; is.push(env.GUNLUK.prepare('DELETE FROM kayit WHERE t<?').bind(t - 45 * 86400e3), env.GUNLUK.prepare('DELETE FROM bildirim WHERE t<?').bind(t - 180 * 86400e3)) }
   await env.GUNLUK.batch(is);
   return yanit({ ok: 1 });
 }
@@ -78,6 +79,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: basliklar(k) });
     if (yol === '/') return new Response('Ultimate City Bus Tycoon 3D ortak sunucu ' + SURUM + '\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     if (yol === '/favicon.ico') return new Response(null, { status: 204 });
+    // gizlilik politikası: mağazaların istediği, herkese açık ve değiştirilemeyen sayfa
+    if (yol === '/gizlilik' || yol === '/gizlilik/' || yol === '/privacy') return req.method === 'GET' || req.method === 'HEAD' ? new Response(req.method === 'HEAD' ? null : GIZLILIK, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } }) : yanit({ hata: 'yol' }, 405);
     if (!k.ok && !((yol === '/durum' || yol === '/odalar') && req.method === 'GET')) return yanit({ hata: 'kaynak' }, 403);
     if (yol === '/gunluk' || yol === '/bildir') {
       let y;
