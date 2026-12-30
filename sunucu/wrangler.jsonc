@@ -7,5 +7,6 @@
     "bindings": [{ "name": "DUNYA", "class_name": "Dunya" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Dunya"] }],
+  "d1_databases": [{ "binding": "GUNLUK", "database_name": "ucbt-gunluk", "database_id": "627f66e6-b83d-4baf-971d-a6b7da62ee57" }],
   "observability": { "enabled": true }
 }

@@ -1,6 +1,7 @@
 // Ultimate City Bus Tycoon 3D: ortak şehir sunucusu
 // Cloudflare Worker + tek bir Durable Object. Oyuncuların konumu yalnızca bellekte durur,
-// bağlantı kapanınca silinir. Kalıcı tutulanlar: davet kodları, kilit ayarı, şikâyetler, yasaklar.
+// bağlantı kapanınca silinir. Kalıcı tutulanlar: davet kodları, kilit ayarı, şikâyetler, yasaklar;
+// ayrıca D1'de hata ve hız kayıtları (45 gün) ile oyuncuların yazdığı bildirimler.
 import { DurableObject } from 'cloudflare:workers';
 
 const SURUM = 1;
@@ -37,6 +38,40 @@ export function kaynak(req, u, env) {
 }
 const basliklar = k => k.ok ? { 'access-control-allow-origin': k.o, 'vary': 'Origin', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } : {};
 
+// ---- günlük: oyunun kendiliğinden yolladığı hata ve hız kayıtları ile oyuncunun yazdığı bildirimler (D1) ----
+// Kişi bilgisi tutulmaz: ağ adresi, ad ya da cihaz kimliği yazılmaz. "o" yalnızca o açılışa ait rastgele bir sayıdır.
+const GN = { say: new Map(), t: 0 };
+function gnPay(ip, tur, adet, sn) { const n = Date.now(), k = tur + '|' + ip; if (GN.say.size > 4000) GN.say.clear(); let e = GN.say.get(k); if (!e || e[1] < n) { e = [0, n + sn * 1000]; GN.say.set(k, e) } return ++e[0] <= adet }
+const yazi = (s, n) => String(s ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, n);
+const sayi = (v, a, b) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : null };
+async function gunluk(req, env, yol) {
+  if (!env.GUNLUK) return yanit({ hata: 'kapali' }, 503);
+  const ip = req.headers.get('CF-Connecting-IP') || '', u = String(req.cf && req.cf.country || '').slice(0, 2), t = Date.now();
+  const ham = await req.text();
+  let g = null;
+  if (yol === '/bildir') {
+    if (ham.length > 260000) return yanit({ hata: 'buyuk' }, 413);
+    if (!gnPay(ip, 'b', 8, 3600)) return yanit({ hata: 'cok' }, 429);
+    try { g = JSON.parse(ham) } catch (e) {}
+    if (!g || typeof g !== 'object') return yanit({ hata: 'bicim' }, 400);
+    const y = yazi(g.y, 700), r = /^[A-Za-z0-9+/=]{100,240000}$/.test(g.r || '') ? g.r : '';
+    if (!y && !r) return yanit({ hata: 'bos' }, 400);
+    await env.GUNLUK.prepare('INSERT INTO bildirim(t,s,k,o,y,g,r,u) VALUES(?,?,?,?,?,?,?,?)').bind(t, sayi(g.s, 0, 99999), yazi(g.k, 24), yazi(g.o, 16), y, yazi(g.g, 1800), r, u).run();
+    return yanit({ ok: 1 });
+  }
+  if (ham.length > 9000) return yanit({ hata: 'buyuk' }, 413);
+  if (!gnPay(ip, 'g', 120, 3600)) return yanit({ hata: 'cok' }, 429);
+  try { g = JSON.parse(ham) } catch (e) {}
+  const L = g && Array.isArray(g.l) ? g.l.slice(0, 12) : null;
+  if (!L || !L.length) return yanit({ hata: 'bicim' }, 400);
+  const P = env.GUNLUK.prepare('INSERT INTO kayit(t,s,k,o,c,p,g,r,f,f1,b,y,m,w,u) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+  const is = L.filter(q => q && typeof q === 'object').map(q => P.bind(t, sayi(g.s, 0, 99999), yazi(q.k, 12), yazi(g.o, 16), yazi(g.c, 60), yazi(g.p, 40), yazi(g.g, 70), yazi(q.r, 40), sayi(q.f, 0, 500), sayi(q.f1, 0, 60000), sayi(q.b, 0, 65536), yazi(q.y, 40), yazi(q.m, 400), yazi(g.w, 24), u));
+  if (!is.length) return yanit({ hata: 'bicim' }, 400);
+  if (t - GN.t > 6 * 3600e3) { GN.t = t; is.push(env.GUNLUK.prepare('DELETE FROM kayit WHERE t<?').bind(t - 45 * 86400e3)) }
+  await env.GUNLUK.batch(is);
+  return yanit({ ok: 1 });
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), k = kaynak(req, u, env), yol = u.pathname;
@@ -44,6 +79,12 @@ export default {
     if (yol === '/') return new Response('Ultimate City Bus Tycoon 3D ortak sunucu ' + SURUM + '\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
     if (yol === '/favicon.ico') return new Response(null, { status: 204 });
     if (!k.ok && !((yol === '/durum' || yol === '/odalar') && req.method === 'GET')) return yanit({ hata: 'kaynak' }, 403);
+    if (yol === '/gunluk' || yol === '/bildir') {
+      let y;
+      if (req.method !== 'POST') y = yanit({ hata: 'yol' }, 404); else try { y = await gunluk(req, env, yol) } catch (e) { y = yanit({ hata: 'sunucu' }, 500) }
+      const h = new Headers(y.headers); for (const [a, b] of Object.entries(basliklar(k))) h.set(a, b);
+      return new Response(y.body, { status: y.status, headers: h });
+    }
     const r = new Request(req);
     r.headers.set('x-ip', req.headers.get('CF-Connecting-IP') || '');
     let y;
