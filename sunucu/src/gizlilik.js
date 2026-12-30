@@ -1,8 +1,8 @@
 // Gizlilik politikası sayfası: /gizlilik adresinde herkese açık durur. Oyunun yolladığı bilgi değişirse bu metin de değişir.
 const TR = `
 <h1>Gizlilik Politikası</h1>
-<p class="k">Ultimate City Bus Tycoon 3D · Geliştirici: Pusat Games<br>Yürürlük: 30 Aralık 2026</p>
-<p>Oyun senden ad, telefon numarası, e-posta, konum izni, rehber, kamera ya da mikrofon istemez. Hesap açılmaz. Hangi bilginin nereye gittiği aşağıda tek tek yazıyor.</p>
+<p class="k">Ultimate City Bus Tycoon 3D · Geliştirici: Pusat Games<br>Yürürlük: 31 Aralık 2026</p>
+<p>Oyun senden ad, telefon numarası, e-posta, konum izni, rehber ya da kamera istemez. Hesap açılmaz. Google Play sürümü mikrofon da istemez. Web sürümü mikrofonu yalnız sen telsizle ya da yolcuyla konuşmak istersen sorar. Hangi bilginin nereye gittiği aşağıda tek tek yazıyor.</p>
 <h2 class="oz">Kısaca</h2>
 <div class="tb"><table>
 <thead><tr><th>Bilgi</th><th>Neden</th><th>Ne kadar kalır</th></tr></thead>
@@ -10,10 +10,11 @@ const TR = `
 <tr><td>Hata ve hız kaydı: telefon modeli, kare hızı</td><td>Donmayı düzeltmek</td><td>45 gün. Kapatabilirsin.</td></tr>
 <tr><td>Hata bildirimi: mesajın, ekran resmi</td><td>Sorununu çözmek</td><td>En çok 180 gün</td></tr>
 <tr><td>Online oda: görünen ad, oyundaki yerin</td><td>Birlikte sürmek</td><td>Odadan çıkınca silinir</td></tr>
+<tr><td>Telsiz (yalnız web sürümü): sesin</td><td>Kodlu odada arkadaşınla konuşmak</td><td>Saklanmaz, o an iletilir</td></tr>
 <tr><td>Reklam: IP adresi, reklam kimliği</td><td>Google AdMob’un reklam göstermesi</td><td>Google’ın kurallarına göre</td></tr>
 <tr><td>Satın alma: hangi ürün</td><td>Aldığını sana vermek</td><td>Google Play’de</td></tr>
 </tbody></table></div>
-<p>Bilgini satmayız. Online oda, reklam ve hata bildirimi yalnız sen istersen çalışır.</p>
+<p>Bilgini satmayız. Online oda, telsiz, reklam ve hata bildirimi yalnız sen istersen çalışır.</p>
 <h2>1. Telefonunda kalanlar</h2>
 <p>İlerlemen, ayarların, şirketine verdiğin ad ve kaptanının görünüşü yalnız telefonunda durur. Telefonunun yedeklemesi açıksa Google bunları kendi hesabına yedekleyebilir. Oyunu silince telefondaki kayıt da silinir.</p>
 <h2>2. Hata ve hız kayıtları</h2>
@@ -23,7 +24,9 @@ const TR = `
 <h2>3. Hata bildir</h2>
 <p>“Hata bildir” sayfasında <b>Gönder</b> dersen yazdığın mesaj, sayfada gördüğün ekran resmi ve telefonunun teknik bilgileri bize gelir. Göndermediğin sürece hiçbir şey gitmez. Bildirimler en geç 180 gün sonra silinir.</p>
 <h2>4. Birlikte sür (internetten oynama)</h2>
-<p>Yalnız sen bir odaya girersen çalışır. Odadaki oyunculara seçtiğin görünen ad, şirketinin ve hattının adı, seviyen, aracının görünüşü ve oyundaki yerin gider. Yazışma ve sesli konuşma yoktur. Bu bilgiler saklanmaz, odadan çıkınca silinir.</p>
+<p>Yalnız sen bir odaya girersen çalışır. Odadaki oyunculara seçtiğin görünen ad, şirketinin ve hattının adı, seviyen, aracının görünüşü ve oyundaki yerin gider. Yazışma yoktur. Bu bilgiler saklanmaz, odadan çıkınca silinir.</p>
+<p><b>Telsiz.</b> Web sürümünde, yalnız kodla girilen odalarda çalışır. Telsiz düğmesini açık tuttuğun sürece sesin sunucumuzdan geçip o an aynı odada olan oyunculara canlı gider. Sesi kaydetmeyiz, dinlemeyiz, yazıya çevirmeyiz. Düğmeyi bırakınca ses gitmez. Telsizi oda sayfasından kapatabilirsin; gizlediğin oyuncunun sesini de duymazsın. Açık sunucularda ve Google Play sürümünde telsiz yoktur.</p>
+<p><b>Yolcuyla konuşma.</b> Web sürümünde “Bas konuş” düğmesi telefonunun kendi konuşma tanımasını kullanır. Bu ses bize gelmez; telefonunu ya da tarayıcını yapan şirketin (Apple ya da Google) kurallarına göre işlenir.</p>
 <p>Kötüye kullanımı önlemek için oyun telefonunda rastgele bir numara üretir. Sunucu bunu geri çevrilemeyen kısa bir koda dönüştürür. Bir oyuncu şikâyet edilirse görünen adı, bu kod ve tarih saklanır (en çok son 100 şikâyet). Odalardan uzaklaştırılan oyuncunun kodu süresi dolana kadar, en çok bir yıl tutulur.</p>
 <h2>5. Reklamlar</h2>
 <p>Reklam yalnız sen “İzle” dersen gösterilir; izlemeden de oyunun tamamı oynanır. Reklamları Google AdMob gösterir. Google bunun için IP adresini (yaklaşık konum buradan tahmin edilebilir), reklam kimliğini ve başka cihaz kimliklerini, reklama dokunma gibi etkileşimleri ve uygulamanın çalışma bilgilerini alır; reklam göstermek, ölçmek ve sahteciliği önlemek için kullanır. Yasanın gerektirdiği ülkelerde reklamdan önce iznin sorulur.</p>
@@ -46,8 +49,8 @@ const TR = `
 
 const EN = `
 <h1>Privacy Policy</h1>
-<p class="k">Ultimate City Bus Tycoon 3D · Developer: Pusat Games<br>Effective: 30 December 2026</p>
-<p>The game does not ask for your name, phone number, email, location permission, contacts, camera or microphone. There is no account. Below is exactly what goes where.</p>
+<p class="k">Ultimate City Bus Tycoon 3D · Developer: Pusat Games<br>Effective: 31 December 2026</p>
+<p>The game does not ask for your name, phone number, email, location permission, contacts or camera. There is no account. The Google Play version does not ask for the microphone either. The web version asks for it only if you choose to talk on the room radio or to a passenger. Below is exactly what goes where.</p>
 <h2 class="oz">In short</h2>
 <div class="tb"><table>
 <thead><tr><th>Information</th><th>Why</th><th>How long</th></tr></thead>
@@ -55,10 +58,11 @@ const EN = `
 <tr><td>Error and speed log: phone model, frame rate</td><td>To fix freezes</td><td>45 days. You can switch it off.</td></tr>
 <tr><td>Problem report: your message, screenshot</td><td>To solve your problem</td><td>180 days at most</td></tr>
 <tr><td>Online room: display name, position in the game</td><td>To drive together</td><td>Erased when you leave</td></tr>
+<tr><td>Room radio (web version only): your voice</td><td>To talk with friends in a room with a code</td><td>Not stored, passed on live</td></tr>
 <tr><td>Ads: IP address, advertising ID</td><td>So Google AdMob can show an ad</td><td>Under Google’s rules</td></tr>
 <tr><td>Purchases: which product</td><td>To give you what you bought</td><td>On Google Play</td></tr>
 </tbody></table></div>
-<p>We do not sell your information. Online rooms, ads and problem reports work only if you choose them.</p>
+<p>We do not sell your information. Online rooms, the room radio, ads and problem reports work only if you choose them.</p>
 <h2>1. What stays on your phone</h2>
 <p>Your progress, settings, company name and the look of your driver stay on your phone only. If backup is switched on, Google may back them up to your own account. Deleting the game deletes the copy on the phone.</p>
 <h2>2. Error and speed logs</h2>
@@ -68,7 +72,9 @@ const EN = `
 <h2>3. Report a problem</h2>
 <p>If you press <b>Send</b> on the “Report a problem” page, we receive your message, the screenshot shown on that page and technical details of your phone. Nothing is sent unless you press Send. Reports are deleted after 180 days at the latest.</p>
 <h2>4. Drive together (online play)</h2>
-<p>This works only if you enter a room. Players in the room receive the display name you chose, your company and route name, your level, the look of your vehicle and your position in the game. There is no text or voice chat. This information is not stored and is erased when you leave the room.</p>
+<p>This works only if you enter a room. Players in the room receive the display name you chose, your company and route name, your level, the look of your vehicle and your position in the game. There is no text chat. This information is not stored and is erased when you leave the room.</p>
+<p><b>Room radio.</b> It works in the web version and only in rooms entered with a code. While the radio button is on, your voice passes through our server live to the players who are in the same room at that moment. We do not record it, listen to it or turn it into text. When you let go of the button, no sound is sent. You can switch the radio off on the room page, and you do not hear players you have hidden. There is no radio on the public servers or in the Google Play version.</p>
+<p><b>Talking to passengers.</b> In the web version the “Hold to talk” button uses your phone’s own speech recognition. That sound does not reach us; it is handled under the rules of the company that makes your phone or browser (Apple or Google).</p>
 <p>To prevent abuse, the game creates a random number on your phone. The server turns it into a short code that cannot be reversed. If a player is reported, the display name, this code and the date are kept (the last 100 reports at most). The code of a player removed from rooms is kept until the removal ends, one year at most.</p>
 <h2>5. Ads</h2>
 <p>An ad is shown only if you choose to watch it; the whole game can be played without ads. Ads are provided by Google AdMob. For this, Google receives your IP address (which can be used to estimate a general location), advertising ID and other device identifiers, interactions such as taps on an ad, and diagnostic information about the app, and uses them to show and measure ads and prevent fraud. Where the law requires it, you are asked for consent before an ad.</p>

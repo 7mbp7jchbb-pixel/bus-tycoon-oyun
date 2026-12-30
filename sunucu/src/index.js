@@ -13,6 +13,9 @@ const IP_BAG = 40;     // aynı ağdan en çok bağlantı (mobil hatlar adres pa
 const CIHAZ_BAG = 2;   // aynı cihazdan en çok bağlantı
 const BOY_ILETI = 2400, BOY_S = 1500, BOY_P = 420, BOY_E = 160;
 const HIZ = 12, KOVA = 30; // saniyede ileti ve patlama payı
+// oda telsizi: bir ses parçasının en çok baytı, saniyedeki parça, patlama payı, bir dakikada en çok konuşma saniyesi
+const SES_BOY = 900, SES_HIZ = 9, SES_KOVA = 16, SES_SN = 56;
+const ozelOda = o => o.startsWith('o:') && !o.startsWith('o:ACIK');
 const HARF = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 const metin = (s, n) => String(s ?? '').replace(/[\u0000-\u001f<>"'`\\]/g, '').trim().slice(0, n);
@@ -104,7 +107,7 @@ export class Dunya extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.state = ctx; this.env = env;
-    this.ekler = new WeakMap(); this.sonP = new WeakMap(); this.sonS = new WeakMap(); this.kova = new WeakMap();
+    this.ekler = new WeakMap(); this.sonP = new WeakMap(); this.sonS = new WeakMap(); this.kova = new WeakMap(); this.sesK = new WeakMap();
     this.sayac = new Map(); this.kilit = undefined; this.tuz = '';
     try { ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('k', 'k')) } catch (e) {}
   }
@@ -270,8 +273,16 @@ export class Dunya extends DurableObject {
     return new Response(null, { status: 101, webSocket: istemci });
   }
 
+  // telsiz sesi: yalnız kodlu odada, o an odadakilere aktarılır; hiçbir yere yazılmaz
+  sesAl(ws, b) {
+    const a = this.ek(ws); if (!a || a.cik || !(b instanceof ArrayBuffer) || b.byteLength < 8 || b.byteLength > SES_BOY || !ozelOda(a.oda)) return;
+    const n = Date.now(); let k = this.sesK.get(ws); if (!k) { k = { n: SES_KOVA, t: n, dk: n, say: 0 }; this.sesK.set(ws, k) }
+    k.n = Math.min(SES_KOVA, k.n + (n - k.t) / 1000 * SES_HIZ); k.t = n; if (k.n < 1) return; k.n -= 1;
+    if (n - k.dk > 60000) { k.dk = n; k.say = 0 } if (++k.say > SES_SN * 6.25) return;
+    const c = new Uint8Array(b.byteLength + 4); new DataView(c.buffer).setUint32(0, a.id); c.set(new Uint8Array(b), 4); this.yay(a.oda, ws, c.buffer);
+  }
   async webSocketMessage(ws, ileti) {
-    if (typeof ileti !== 'string') return;
+    if (typeof ileti !== 'string') return this.sesAl(ws, ileti);
     const a = this.ek(ws); if (!a || a.cik) return;
     if (ileti.length > BOY_ILETI) { this.cikti(ws); try { ws.close(1009, 'buyuk') } catch (e) {} return }
     const n = Date.now();
