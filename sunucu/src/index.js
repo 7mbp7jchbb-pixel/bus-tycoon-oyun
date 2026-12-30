@@ -6,6 +6,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { GIZLILIK } from './gizlilik.js';
 
 const SURUM = 1;
+const UYGULAMA = 'appassets.androidplatform.net';
 const ODA_KISI = 16;   // bir odada en çok oyuncu
 const TOPLAM = 400;    // sunucuda en çok bağlantı
 const IP_BAG = 40;     // aynı ağdan en çok bağlantı (mobil hatlar adres paylaşır)
@@ -32,7 +33,7 @@ export function kaynak(req, u, env) {
   let h = '';
   try { h = new URL(o).host.toLowerCase() } catch (e) { return { ok: false, o: '' } }
   const ben = u.host.toLowerCase();
-  let ok = h === ben;
+  let ok = h === ben || h === UYGULAMA; // mağaza uygulaması oyunu kendi içinden bu adresle açar
   if (!ok) { const m = /^[^.]+(\.[a-z0-9-]+\.workers\.dev)$/.exec(ben); if (m && h.endsWith(m[1])) ok = true }
   if (!ok && env && env.IZINLI) ok = String(env.IZINLI).split(',').map(x => x.trim().toLowerCase()).filter(Boolean).some(x => x === '*' || x === h || x === o.toLowerCase() || (x.startsWith('*.') && h.endsWith(x.slice(1))));
   return { ok, o };
