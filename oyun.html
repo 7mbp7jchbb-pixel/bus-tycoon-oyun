@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="01.01 01:31";window.__kayit=null</script>
+<script>window.__web="01.01 02:28";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -6118,7 +6118,10 @@ const OZ={o:null,t:0,btn:{}};
 function ozStart(o){OZ.gm=G.mode==='oz'?OZ.gm:G.mode;closeMenuQ();if(isHub())leaveHub();G.pilot=false;In.gas=In.brk=0;In.k={};Joy.x=Joy.y=0;OZ.o=o;OZ.t=0;OZ.btn={};setMode('oz');document.body.dataset.oz=o.k;document.body.classList.toggle('ozj',!!o.joy);$('ozb').innerHTML=(o.btn||[]).map(([k,n,ic,z])=>`<button class="wb ${z?'z':''}" data-ob="${k}"><svg viewBox="0 0 24 24"><path d="${ic}"/></svg><b>${n}</b></button>`).join('');cam.yaw=cam.pitch=0;cam.idle=9;if(o.start)o.start();hud()}
 function ozEnd(to){const o=OZ.o;if(!o)return;OZ.o=null;mzStop();if(o.end)o.end();document.body.classList.remove('ozj');delete document.body.dataset.oz;$('ozb').innerHTML='';hideCard();if(to==='hub')toHub();else{setMode('walk');Me.y=groundAt(Me.x,Me.z);
   // direksiyondan girildiyse ve kaptan aracın uzağında kaldıysa koltuğa döner; sokakta yaya kalınmaz
-  if(OZ.gm==='drive'&&G.bus&&B.geo&&!OZ.o&&Math.hypot(Me.x-B.x,Me.z-B.z)>30)setTimeout(()=>{if(G.mode==='walk'&&!OZ.o&&Math.hypot(Me.x-B.x,Me.z-B.z)>30)toSeat()},0)}save()}
+  if(OZ.gm==='drive'&&G.bus&&B.geo&&!OZ.o&&Math.hypot(Me.x-B.x,Me.z-B.z)>30)setTimeout(()=>{if(G.mode==='walk'&&!OZ.o&&Math.hypot(Me.x-B.x,Me.z-B.z)>30)toSeat()},0);
+  // yaya konumu suyun içinde ya da haritanın dışında kaldıysa (eskiden kalma bir konum) kaptan orada bırakılmaz
+  setTimeout(()=>{if(G.mode==='walk'&&!OZ.o&&ozYersiz(Me.x,Me.z)){if(G.bus&&B.geo)toSeat();else toHub()}},0)}save()}
+const ozYersiz=(x,z)=>{if(HW.on)return false;if(x<-40||z<-40||x>WS+40||z>WS+80)return true;return typeof suIc==='function'&&typeof SU!=='undefined'&&!!SU.v&&!CITY.ice&&z<WS+17&&!!suIc(x,z)};
 function ozCard(t,p,b,s=60){showCard(t,p,b,s)}
 const ozB=(k,n)=>{const b=document.querySelector(`#ozb [data-ob=${k}] b`);if(b&&b.textContent!==n)b.textContent=n};
 {const z=$('ozb'),f=(e,d)=>{const b=e.target.closest('[data-ob]');if(!b||!OZ.o)return;e.preventDefault();Snd.start();const k=b.dataset.ob;if(d){if(OZ.btn[k])return;OZ.btn[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(q){}if(OZ.o.dn)OZ.o.dn(k)}else if(OZ.btn[k]){OZ.btn[k]=0;b.classList.remove('on');if(OZ.o.up)OZ.o.up(k)}};z.addEventListener('pointerdown',e=>f(e,1));for(const t of['pointerup','pointercancel'])z.addEventListener(t,e=>f(e,0));
@@ -12046,7 +12049,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='107',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='108',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -14314,7 +14317,7 @@ const hyO={k:'hurda',joy:1,acik:1,btn:[],
   HYS.dr=kocL('hr_demir','eypcum',0xb87a52,0x4a4a3e,0x3a3632,0x2e2a26);HYS.ks=kocL('hr_kes','epyku_',0xb87a52,0x2f4a63,0x2c3036,0x201812);cam.yaw=cam.pitch=0;HRUI.ac(1);
   if(!hrG().n0){hrG().n0=1;HYS.sl=1.2}else HYS.sl=2.2;Snd.start()},
  end(){shnOut();hrPrgSon();hrSus();HRUI.ac(0);hySil();for(const k in HRK)if(!(HR2.on&&HR2.id===k)){const o=HRK[k];for(const t of['E','N'])for(const q in o[t]||{})if(q==='yv')for(const c in o[t].yv)R.free(o[t].yv[c]);else if(o[t][q])R.free(o[t][q]);delete HRK[k]}save()},
- act(){const S_=HYS;if(S_.m!=='gez')return null;const y=S_.yk;if(!y)return null;if(y.t==='a')return['İncele',()=>hyInc(y.a)];if(y.t==='d')return['Demir Dede ile konuş',hyKon];if(y.t==='k')return['Cıvata’yı sev',()=>{S_.kp=S_.t+3.4;hrG().kp=1;Snd.tone(330,.1,.04,'triangle');Snd.tone(420,.12,.04,'triangle',.12);hyDe('Isırmaz o. Cıvata gelene kuyruk sallar.',3)}];if(y.t==='c')return[hrG().p?'Atölyeye geç':'Hurdalıktan çık',()=>hrG().p?hrAtGo():fadeGo(()=>ozEnd(S_.hb?'hub':0))];return null},
+ act(){const S_=HYS;if(S_.m!=='gez')return null;const y=S_.yk;if(!y)return null;if(y.t==='a')return['İncele',()=>hyInc(y.a)];if(y.t==='d')return['Demir Dede ile konuş',hyKon];if(y.t==='k')return['Cıvata’yı sev',()=>{S_.kp=S_.t+3.4;hrG().kp=1;Snd.tone(330,.1,.04,'triangle');Snd.tone(420,.12,.04,'triangle',.12);hyDe('Isırmaz o. Cıvata gelene kuyruk sallar.',3)}];if(y.t==='c')return[hrG().p?'Atölyeye geç':'Hurdalıktan çık',()=>hrG().p?hrAtGo():fadeGo(()=>hrCikis(S_.hb))];return null},
  hrt(t,k){hyTik(t,k)},
  tick(dt){const S_=HYS;S_.t+=dt;hyVinc(dt);const n=S_.de;hrGit(n,dt);
   if(S_.sl>0&&(S_.sl-=dt)<=0)hyDe(hrG().p?'Hoş geldin evlat. Elindekini bitirdin mi?':hrG().n?'Ooo, usta geldi! Bak bakalım neler var.':'Hoş geldin evlat! Gez, bak. Beğendiğini konuşuruz.',4.2);
@@ -14725,7 +14728,7 @@ const HAI={el:'M9 11V5a1.500 1.500 0 0 1 3 0v5M12 10V8.500a1.500 1.500 0 0 1 3 0
 function haTik(k){const S_=HR2,pr=S_.pr;if(!pr)return;if(k==='cik')return haCik();if(k==='bas')return haBasla();if(k==='sir'){if(pr.as===2){const e=HRY.gk.filter(d=>d.m<1);if(e.length){const i=((S_.gi||0)+1)%e.length;S_.gi=i;haGocB(e[i])}}else haSira();return}
  if(k==='gos'){const F=HAF[pr.as];if(!F)return;const e=hrEksik(F.ch);S_.gs=1;if(e){haBakP(e.p,e.n,S_.kisa?3:3.8);HAC.h.kal=0}return}if(k==='ru'||k==='ra'){S_.ralt=k==='ra';haAra();return}if(k[0]==='c'&&/^c\d+$/.test(k)){const v=+k.slice(1);if(S_.ralt)pr.c2=v;else{pr.c=v;if(pr.c2==null)pr.c2=S_.iki?0xf4f2ea:v}haBoy();const L=document.querySelector('.hrc'),sl=L?L.scrollLeft:0;haAra();const n=document.querySelector('.hrc');if(n)n.scrollLeft=sl;return}
  if(k==='gaz'){if(S_.mr){S_.mr.gz=1;setTimeout(()=>{if(HR2.mr)HR2.mr.gz=0},900)}return}if(k==='sur')return haTeslim(1);if(k==='gar')return haTeslim(0);if(k==='hur')return haHurda()}
-function haCik(){haKayit();save();fadeGo(()=>ozEnd(HR2.hb?'hub':0))}
+function haCik(){haKayit();save();fadeGo(()=>hrCikis(HR2.hb))}
 function haBasla(){const S_=HR2,pr=S_.pr,as=pr.as;if(S_.ph!=='ara')return;const u=pr.pd===as?0:haUcr(pr,as);if(u&&!pay('Hurda aracın parçaları',u))return;if(u){pr.od+=u;Snd.cash()}pr.pd=as;if(as>=2)hrPar(pr.m,'N');save();HRUI.p();S_.ph='is';S_.ip0=S_.t;S_.ipk=0;S_.oran=0;S_.om=0;S_.bit=0;S_.sn=0;kBtn([...(as===0||as===6||as===2?[['sir','Sıradaki',HAI.ok]]:as===1||as===3||as===4?[['gos','Eksiği göster',HAI.goz]]:[]),['tut',HATU[as],HAI.el,1]]);S_.bos=9;S_.oto=0;S_.gd=null;S_.af=null;if(as===0||as===6)haSira();else if(as===2){const e=HRY.gk.find(d=>d.m<1);if(e)haGocB(e);else S_.sn=.1}else if(as===5){if(HAC.h)HAC.h.kal=1}}
 function haBitti(){const S_=HR2,pr=S_.pr,as=pr.as;if(S_.ph!=='is')return;S_.ph='gec';S_.ga=as;S_.gt=0;S_.bit=0;S_.ip='';hrSus();kBtn([]);HRUI.cub(HAS[as][0],'Tamam',1);Snd.level();addXP(12+as*4);HAC.h=null;if(HAC.p<.05)HAC.p=.12;haDe(pick(HASO[as]||HASO[6]),3);
  pr.as=as+1;pr.yz='';if(as===1)hrDoldur(0,0);if(as===3)hrDoldur(2,255);if(as===4)hrDoldur(3,255);if(as>=2)hrPar(pr.m,'N');if(as===0)for(const k of S_.L)if(!pr.sk.includes(k))pr.sk.push(k);if(as===5){S_.uc.mot={k:'mot',t:0,d:3.4,te:1,tt:'N'};S_.zin=1}haKayit();save(true)}
@@ -14741,10 +14744,14 @@ function haSon(){const S_=HR2,pr=S_.pr,yer=G.fleet.length<capacity(),m=busModel(
 function haYeni(pr){const b=newBus(pr.m),m=busModel(pr.m);b.color=pr.c??G.color;b.color2=pr.c2??b.color;for(const k in b.parts)b.parts[k]=92+Math.round(Math.random()*8);b.clean=100;b.fuel=Math.round((m.tank||100)*.6);b.cost=Math.round(pr.od*.9);b.hrd={g:T.day,tl:pr.od,al:pr.al};return b}
 function haTeslim(sur){const pr=hrG().p;if(!pr||pr.as<8||G.fleet.length>=capacity())return;const b=haYeni(pr),h=hrG();G.fleet.push(b);h.sat[pr.m]=T.day;h.n=(h.n||0)+1;h.p=null;G.stats.hurda=(G.stats.hurda||0)+1;G.rep=clamp(G.rep+2,0,100);addXP(120);G.bus=b;G.act=b.id;HB.i=G.fleet.length-1;Snd.cash();save(true);HR2.pr=null;fadeGo(()=>{ozEnd('hub');HB.i=G.fleet.indexOf(b);setBus(b);if(sur)leaveHub();else hubUI();save(true)})}
 // vazgeçince Demir Dede parça fiyatına geri alır
-function haHurda(){const pr=hrG().p;if(!pr)return;const t=Math.round(pr.al*.45/50)*50;ozCard('Hurdaya geri ver','Demir Dede aracı '+TL(t)+' verip geri alır. Yaptığın işler silinir.',[['Vazgeçtim',()=>{}],['Geri ver',()=>{const h=hrG();if(!h.p)return;money('Hurda aracı geri verdin',t);h.sat[h.p.m]=T.day;h.p=null;HR2.pr=null;save(true);fadeGo(()=>ozEnd(HR2.hb?'hub':0))}]],60)}
+function haHurda(){const pr=hrG().p;if(!pr)return;const t=Math.round(pr.al*.45/50)*50;ozCard('Hurdaya geri ver','Demir Dede aracı '+TL(t)+' verip geri alır. Yaptığın işler silinir.',[['Vazgeçtim',()=>{}],['Geri ver',()=>{const h=hrG();if(!h.p)return;money('Hurda aracı geri verdin',t);h.sat[h.p.m]=T.day;h.p=null;HR2.pr=null;save(true);fadeGo(()=>hrCikis(HR2.hb))}]],60)}
 // ---------- giriş kapıları: Etkinlikler listesi, açık dünyadaki hurdalık kapısı, kendi dükkânın ----------
-function hrAtGo(){const hb=HYS.hb;HR2.hb=hb;fadeGo(()=>{const o=OZ.o;if(o===hyO)ozEnd();if(!hrG().p)return;ozStart(haO)})}
-function hrGo(hb){if(G.mode==='oz')return;closeMenuQ();HYS.hb=HR2.hb=hb;HYS.kf={};fadeGo(()=>ozStart(hrG().p?haO:hyO))}
+function hrAtGo(){const hb=HYS.hb;HR2.hb=hb;fadeGo(()=>{const o=OZ.o;if(o===hyO)ozEnd();if(!hrG().p){if(hb)toHub();else hrYerine(0);return}ozStart(haO)})}
+// çıkış: garajdan girildiyse garaja, direksiyondan girildiyse koltuğa, kendi arabandan girildiyse arabana, yürürken girildiyse olduğun yere.
+// Atölyeye geçerken oyun bir an yaya moduna düşüyor, nereden gelindiği unutuluyordu; kaptan eski bir yaya konumunda (denizin ortasında bile) kalıyordu
+function hrYerine(hb){const g=HR2.gm;if(hb||G.mode!=='walk'||OZ.o||!g||g==='walk')return;if(g==='car'&&typeof carGo==='function'&&G.car){C.v=0;carGo();syncBtns()}else if(G.bus&&B.geo)toSeat()}
+function hrCikis(hb){ozEnd(hb?'hub':0);hrYerine(hb)}
+function hrGo(hb){if(G.mode==='oz')return;closeMenuQ();HYS.hb=HR2.hb=hb;HR2.gm=hb?'hub':G.mode;HYS.kf={};fadeGo(()=>ozStart(hrG().p?haO:hyO))}
 // atölyenin ışığı: çatı ışıklıkları ve floresanlar
 {const e0=envStep;envStep=function(){e0();if(G.mode!=='oz'||OZ.o!==haO||!HR2.on)return;E.sunDir=HAIS.d;E.sunCol=HAIS.g;E.amb=HAIS.a;E.zen=HAIS.z;E.hor=HAIS.h;E.wet=.1;E.snow=E.rain=E.snowf=0;E.fog=.0003;E.night=.1;E.pow=1;E.hi=0;E.flash=0;E.sea=null;const{w,d}=HTO();E.kan=[HTX,HTZ,w*.72,d*.78]}}
 const HAIS={d:V.nrm([.34,.9,-.42]),g:[1.22,1.17,1.06],a:[.5,.51,.54],z:[.78,.8,.83],h:[.6,.6,.58]};
@@ -17946,7 +17953,9 @@ hwU=function(q){const D=HW.d,t=G.trip;let u=D.oto?8.2:1.9;const bl=(c,w,v,r)=>{u
 // ---- perona giriş yolu: iç yoldan yay, sonra düz (geri çıkış aynı yolu geri gider) ----
 function otYol(s,n,dz){const R_=OTG.RD,F_=otN(n,-dz,0),u1=OTG.LN+R_*(1-OTKC),L1=Math.max(.5,(F_[1]-u1)/OTKS),q1=F_[0]-L1*OTKC,La=R_*OTG.TH,q0=q1-R_*OTKS;return{s,q0,q1,u1,La,L:La+L1,
  at(d){if(d<=0)return[q0+d,OTG.LN,0];if(d<La){const f=d/R_;return[q0+R_*Math.sin(f),OTG.LN+R_*(1-Math.cos(f)),f]}const e=d-La;return[q1+e*OTKC,u1+e*OTKS,OTG.TH]}}}
-const otDz=g=>{const d=g.doors[0];return d?-(d.z0+d.z1)/2:5},otBiz=s=>{const g=B.geo;if(!s.yl||s.yl.g!==g){s.yl=otYol(s,3,otDz(g));s.yl.g=g}return s.yl};
+// ön kapı perondaki kapı noktasına gelir; kapısı ortada olan araç (dolmuş, minibüs) o kadar ilerleyince burnu takoza giriyordu:
+// burun en çok otobüsünki kadar (kapı noktasının 1,38 m ilerisi) uzanır
+const otDz=g=>{const d=g.doors[0];return Math.max(d?-(d.z0+d.z1)/2:5,-g.zf-1.38)},otBiz=s=>{const g=B.geo;if(!s.yl||s.yl.g!==g){s.yl=otYol(s,3,otDz(g));s.yl.g=g}return s.yl};
 // aracın yol üstündeki yeri: [d, yana sapma, yön farkı]
 function otNer(Y,x,z,ya,d0=-34){const[q,u]=otQ(Y.s,x,z);let b=0,bd=1e9;for(let d=d0;d<=Y.L+3;d+=.4){const p=Y.at(d),e=(p[0]-q)**2+(p[1]-u)**2;if(e<bd){bd=e;b=d}}for(const k of[.2,.1,.05])for(const d of[b-k,b+k]){const p=Y.at(d),e=(p[0]-q)**2+(p[1]-u)**2;if(e<bd){bd=e;b=d}}return[b,Math.sqrt(bd),angDiff(ya,Y.s.bay[2]-Y.at(b)[2])]}
 function otKoy(s){const Y=otBiz(s),p=Y.at(Y.L),w=otW(s,p[0],p[1]);B.x=w[0];B.z=w[1];B.ya=B.tya=s.ya;B.trx=undefined;B.v=0;B.st=0;HW.i=hwLoc(B.x,B.z)[2]}
@@ -18056,6 +18065,9 @@ function otxGaz(dt){const X=OTX,Y=otBiz(X.s),n=X.n||otNer(Y,B.x,B.z,B.ya),g=X.k=
 {const p0=hwPilot;hwPilot=function(dt){const t=G.trip,a=otBas(),z=otSon();if(t&&(a||z)){if(!OTX.on){if(a&&(t.idx>0||t.arr&&t.go===t.idx)&&B.doorT.every(d=>!d)&&otIcte(a))otxBas('cik',a);else if(z&&t.idx===t.st.length-1&&!t.arr){const Y=otBiz(z),n=otNer(Y,B.x,B.z,B.ya);if(n[0]>-30&&n[0]<Y.L-.5&&n[1]<3.4)otxBas('gir',z)}}
   if(OTX.on){const k=otxEgri(),wb=B.geo.S.wb,mx=.86*clamp(1.15-Math.abs(B.v)/21,.16,1);B.on=true;B.steerIn=clamp(Math.atan(wb*k)/mx*dirOr(),-1,1);otxGaz(dt);return}
   if(z&&t.idx===t.st.length-1&&!t.arr){const n=otNer(otBiz(z),B.x,B.z,B.ya);if(n[0]>otBiz(z).L-1&&!t.dock){B.gas=0;B.brk=.5;return}}}return p0(dt)}}
+// durma noktasının ötesinde, takozun üstünde kalmış araç (eski sürümden kalan yer) ileri de geri de gidemez: durma noktasına alınır
+function otYerDuz(){if(!HW.on||!B.geo||!OTG.L.length||Math.abs(B.v)>.3)return 0;for(const s of[otBas(),otSon()]){if(!s)continue;const Y=otBiz(s),n=otNer(Y,B.x,B.z,B.ya,0);if(n[0]>Y.L+.7&&n[1]<1.2&&Math.abs(n[2])<.3){otKoy(s);return 1}}return 0}
+{let k=0;YT.push(dt=>{if((k-=dt)>0)return;k=.8;if(HW.on&&G.mode==='drive'&&!OTX.on)otYerDuz()})}
 YAH.push(()=>{if(G.mode!=='drive'||!HW.on||G.pilot||OTX.on||ABY_())return null;const a=otBas(),z=otSon(),t=G.trip;if(a&&(!t||t.idx>0||t.arr&&t.ok)&&B.doorT.every(d=>!d)&&Math.abs(B.v)<.4&&otIcte(a))return['Perondan geri çık',()=>otxBas('cik',a)];
  if(z&&t&&t.idx===t.st.length-1&&!t.arr){const Y=otBiz(z),n=otNer(Y,B.x,B.z,B.ya);if(n[0]>-32&&n[0]<Y.L-1.5&&n[1]<3.4&&Math.abs(n[2])<.7)return['Perona gir',()=>otxBas('gir',z)]}return null});
 // ---- mavi oklar: varışta iç yoldan perona kadar ----
