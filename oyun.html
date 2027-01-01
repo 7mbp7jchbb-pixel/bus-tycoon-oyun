@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="simge180.png">
 <link rel="icon" type="image/png" href="simge180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.__web="01.01 14:51";window.__kayit=null</script>
+<script>window.__web="01.01 15:50";window.__kayit=null</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12049,7 +12049,7 @@ const skpM=(g,a)=>M4.mul(M4.trs(g.sk.p[0],0,g.sk.p[2],-a),M4.trs(-g.sk.p[0],0,-g
 // ---------- Açılış: sayfayı dondurmadan yükle, grafikleri cihazda sına, yarıda kalan açılışı daha hafif grafikle sürdür ----------
 'use strict';
 const ACLV='28';// kayıtlı deneme sonucu yalnız çizim kökten değişince sıfırlanır
-const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='109',bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const ACL={k:'ucbt_gr',v:ACLV,o:{},t:0,snc:{},not:[],app:/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent)||/; wv\)/.test(navigator.userAgent)},GRN=['Tam','Hafif','Klasik'],SRM='110',bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const aclYaz=()=>{try{localStorage.setItem(ACL.k,JSON.stringify(ACL.o))}catch(e){}},aclAsama=a=>{ACL.o.a=ACL.a=a;ACL.o.z=Date.now();aclYaz()};
 {const e=document.getElementById('srm');if(e)e.textContent='Sürüm '+SRM}
 // telefon ya da tablet mi (Android tarayıcıları, iPad'in masaüstü kimliği dahil)
@@ -14569,14 +14569,14 @@ function haBoy(){const pr=HR2.pr,c=pr.c??HR2.q.e,c2=pr.c2??c;HRP.C=hex(c);HRP.D=
 const haTak=k=>HR2.pr.tk.includes(k)||k==='mot'&&HR2.pr.as>5,haVar=k=>!HR2.pr.sk.includes(k);
 // aracın üstünde o an ne duruyor?
 const haUst=k=>{const pr=HR2.pr;if(HR2.uc[k])return'';if(haTak(k))return'N';if(k==='kasa')return pr.as>=3?'N':'E';if(k==='sas')return pr.as>=3?'N':'E';if(k==='kok')return pr.as>=6?'N':'E';if(k.startsWith('tek'))return haVar(k)?HR2.q.in.includes(+k[3])?'I':'E':'';return haVar(k)?'E':''};
-const haKayit=()=>{const pr=HR2.pr;if(!pr||!HRY.on)return;const ch=hrKan(pr.as);pr.yz=ch>=0?hrPak(ch):'';pr.dn=HRY.gk.map(d=>+d.m.toFixed(2))};
+const haKayit=()=>{const pr=HR2.pr;if(!pr||HR2.gitti||!HRY.on)return;const ch=hrKan(pr.as);pr.yz=ch>=0?hrPak(ch):'';pr.dn=HRY.gk.map(d=>+d.m.toFixed(2))};
 const haDe=(t,s=3.6,c='reg')=>{const n=HR2.us;n.ko=HR2.t+s;bubble({wp:()=>[HTX+n.x,2.05,HTZ+n.z],zr:1},t,s,c)};
 const haO={k:'hratol',acik:0,btn:[],
- start(){const pr=hrG().p;if(!pr)return;hrPrg();shnIn(13);const q=hrdV(pr.m);Object.assign(HR2,{on:1,id:pr.m,pr,q,t:0,ph:'ara',uc:{},il:{},ms:null,sec:null,hed:null,cv:null,yr:null,dus:[],toz:[],al:null,gs:0,oran:0,om:0,bit:0,lm:null,kp:null,wr:0,kapi:0,mr:null,kapR:null,alk:0,sars:0,kl:0});const o=hrPar(pr.m,'E');if(pr.as>2)hrPar(pr.m,'N');HR2.o=o;HR2.g=o.g;o.sd=q.s;HR2.kisa=o.g.S.L<7.5;HR2.y0=.3;HR2.kal=pr.as>6?0:.3;haBoy();HRP.F[3]=q.y;hrYuz(o,q,pr);HR2.M=haMt();HR2.L=haPar(o);
+ start(){const pr=hrG().p;if(!pr)return;hrPrg();shnIn(13);const q=hrdV(pr.m);Object.assign(HR2,{on:1,gitti:0,id:pr.m,pr,q,t:0,ph:'ara',uc:{},il:{},ms:null,sec:null,hed:null,cv:null,yr:null,dus:[],toz:[],al:null,gs:0,oran:0,om:0,bit:0,lm:null,kp:null,wr:0,kapi:0,mr:null,kapR:null,alk:0,sars:0,kl:0});const o=hrPar(pr.m,'E');if(pr.as>2)hrPar(pr.m,'N');HR2.o=o;HR2.g=o.g;o.sd=q.s;HR2.kisa=o.g.S.L<7.5;HR2.y0=.3;HR2.kal=pr.as>6?0:.3;haBoy();HRP.F[3]=q.y;hrYuz(o,q,pr);HR2.M=haMt();HR2.L=haPar(o);
   Object.assign(HAC,{f:2.45,p:.16,D:isPt()?3.4:2.9,oz:0,t:[0,1,0],d:5,h:null});HAP.m.clear();HAP.mod='';const{w,d}=HTO();HR2.us={x:-w+1.9,z:-d+1.6,ya:-2.6,v:0,ph:0,h:null,ko:0};HR2.ef={x:w-1.35,z:d-2.7,ya:.84,v:0,ph:0,h:null,ko:0};HR2.lu=kocL('hr_sabri','eypubg',0xd9a07a,0x2b4468,0x2b4468,0xb8b4aa);HR2.le=kocL('hr_efe','ergu__',0xe0ab84,0x2b4468,0x2b4468,0x2a1a10);HRUI.ac(1);haAra(1);Snd.start()},
  end(){haKayit();HR2.on=0;hrSus();HRUI.ac(0);hrYuzSil();hrPrgSon();shnOut();haSil();for(const k of['hrdtekE','hrdtekI','hrdkbE','hrdkbN'])if(LM[k]){R.free(LM[k]);delete LM[k]}hrSil();HAP.m.clear();E.kan=null;HR2.o=HR2.g=null;$('hrU').classList.remove('hrd');save(true)},
  hrt(t,k){haTik(k)},dn(k){if(k==='tut')haTutB();else haTik(k)},up(k){if(k==='tut')haTutK()},
- tick(dt){const S_=HR2;if(!S_.on)return;S_.t+=dt;S_.bos=(S_.bos||0)+dt;hrGit(S_.us,dt);hrGit(S_.ef,dt);haUcT(dt);const as=S_.pr.as;if(S_.ph==='is'){if(as===0||as===6)haSokT(dt);else if(as===2)haMacT(dt);else if(as===5)haMotT(dt);else if(as===7)haMarT(dt);else haFirT(dt)}else if(S_.ph==='gec')haGecT(dt);
+ tick(dt){const S_=HR2;if(!S_.on)return;S_.t+=dt;S_.bos=(S_.bos||0)+dt;hrGit(S_.us,dt);hrGit(S_.ef,dt);haUcT(dt);const as=S_.pr.as;if(S_.ph==='is'){if(as===0||as===6)haSokT(dt);else if(as===2)haMacT(dt);else if(as===5)haMotT(dt);else if(as>=7)haMarT(dt);else if(HAF[as])haFirT(dt)}else if(S_.ph==='gec')haGecT(dt);
   if(S_.gs>0){S_.gs=Math.max(0,S_.gs-dt/2.2);HRP.F[2]=S_.gs>0?.55*Math.abs(Math.sin(S_.gs*PI*3)):0}else HRP.F[2]=0;HRP.F[0]=as;
   for(const p of S_.toz){p.t+=dt;p.p[0]+=p.v[0]*dt;p.p[1]+=p.v[1]*dt;p.p[2]+=p.v[2]*dt;p.v[1]-=(p.g||0)*dt}S_.toz=S_.toz.filter(p=>p.t<p.d);for(const c of S_.dus){c.t+=dt;c.v[1]-=9.8*dt;for(let a=0;a<3;a++)c.p[a]+=c.v[a]*dt;if(c.p[1]<.015&&c.v[1]<0){c.p[1]=.015;if(!c.b){c.b=1;hrTik(.05)}c.v=[c.v[0]*.5,-c.v[1]*.28,c.v[2]*.5]}}S_.dus=S_.dus.filter(c=>c.t<1.6)},
  cam(dt){return haCam(dt)},
@@ -14725,7 +14725,7 @@ function haRenkH(){const S_=HR2,pr=S_.pr,ik=S_.iki??(S_.iki=S_.o.P.boya.v.some((
 // basılı tutma düğmesinin yazısı, aşamaya göre
 const HATU=['Sök','Zımparala','Sıva','Püskürt','Püskürt','Tak','Tak','Marşa bas'];
 const HAI={el:'M9 11V5a1.500 1.500 0 0 1 3 0v5M12 10V8.500a1.500 1.500 0 0 1 3 0V11M15 11v-.5a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-3-4.500a1.500 1.500 0 0 1 2.400-1.800L9 15V11',goz:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6',ok:'M5 12h13M12 5l7 7-7 7'};
-function haTik(k){const S_=HR2,pr=S_.pr;if(!pr)return;if(k==='cik')return haCik();if(k==='bas')return haBasla();if(k==='sir'){if(pr.as===2){const e=HRY.gk.filter(d=>d.m<1);if(e.length){const i=((S_.gi||0)+1)%e.length;S_.gi=i;haGocB(e[i])}}else haSira();return}
+function haTik(k){const S_=HR2,pr=S_.pr;if(!pr||S_.gitti)return;// gitti: araç teslim edildi ya da geri verildi, sahne kapanıyorif(k==='cik')return haCik();if(k==='bas')return haBasla();if(k==='sir'){if(pr.as===2){const e=HRY.gk.filter(d=>d.m<1);if(e.length){const i=((S_.gi||0)+1)%e.length;S_.gi=i;haGocB(e[i])}}else haSira();return}
  if(k==='gos'){const F=HAF[pr.as];if(!F)return;const e=hrEksik(F.ch);S_.gs=1;if(e){haBakP(e.p,e.n,S_.kisa?3:3.8);HAC.h.kal=0}return}if(k==='ru'||k==='ra'){S_.ralt=k==='ra';haAra();return}if(k[0]==='c'&&/^c\d+$/.test(k)){const v=+k.slice(1);if(S_.ralt)pr.c2=v;else{pr.c=v;if(pr.c2==null)pr.c2=S_.iki?0xf4f2ea:v}haBoy();const L=document.querySelector('.hrc'),sl=L?L.scrollLeft:0;haAra();const n=document.querySelector('.hrc');if(n)n.scrollLeft=sl;return}
  if(k==='gaz'){if(S_.mr){S_.mr.gz=1;setTimeout(()=>{if(HR2.mr)HR2.mr.gz=0},900)}return}if(k==='sur')return haTeslim(1);if(k==='gar')return haTeslim(0);if(k==='hur')return haHurda()}
 function haCik(){haKayit();save();fadeGo(()=>hrCikis(HR2.hb))}
@@ -14742,9 +14742,9 @@ function haFoto(k){try{render(.001);const g=$('gl'),c=document.createElement('ca
 function haSon(){const S_=HR2,pr=S_.pr,yer=G.fleet.length<capacity(),m=busModel(pr.m);pr.as=8;if(S_.on&&!S_.mr){S_.kal=0;HAC.f=PI-.62}haKayit();save(true);if(S_.mr&&!S_.fs){S_.fs=1;haFoto('s')}const a=haFol(),im=a.o&&a.s?`<div style="display:flex;gap:7px;margin-bottom:9px">${[['Önce',a.o],['Sonra',a.s]].map(([t,u])=>`<figure style="margin:0;flex:1;position:relative"><img src="${u}" alt="${t}" style="width:100%;display:block;border-radius:10px"><figcaption style="position:absolute;left:7px;bottom:6px;font:700 15px/1 Barlow,sans-serif;text-shadow:0 1px 4px #000">${t}</figcaption></figure>`).join('')}</div>`:'';kBtn(S_.mr&&S_.mr.st==='ok'?[['gaz','Gaz','M13 3L5 14h6l-1 7 8-11h-6z',1]]:[]);
  HRUI.p(`<h3>Ellerinle dirilttin!</h3>${im}<p>${m.n}, toplam ${TL(pr.od)}. ${yer?`Yenisi ${TL(m.price)}.`:'Garajında yer yok. Yer açınca buradan alırsın.'}</p><div class="hrr">${yer?hrBt('sur','Hemen sür','r')+hrBt('gar','Garaja götür'):hrBt('cik','Çık','r')}</div>`,'y')}
 function haYeni(pr){const b=newBus(pr.m),m=busModel(pr.m);b.color=pr.c??G.color;b.color2=pr.c2??b.color;for(const k in b.parts)b.parts[k]=92+Math.round(Math.random()*8);b.clean=100;b.fuel=Math.round((m.tank||100)*.6);b.cost=Math.round(pr.od*.9);b.hrd={g:T.day,tl:pr.od,al:pr.al};return b}
-function haTeslim(sur){const pr=hrG().p;if(!pr||pr.as<8||G.fleet.length>=capacity())return;const b=haYeni(pr),h=hrG();G.fleet.push(b);h.sat[pr.m]=T.day;h.n=(h.n||0)+1;h.p=null;G.stats.hurda=(G.stats.hurda||0)+1;G.rep=clamp(G.rep+2,0,100);addXP(120);G.bus=b;G.act=b.id;HB.i=G.fleet.length-1;Snd.cash();save(true);HR2.pr=null;fadeGo(()=>{ozEnd('hub');HB.i=G.fleet.indexOf(b);setBus(b);if(sur)leaveHub();else hubUI();save(true)})}
+function haTeslim(sur){const pr=hrG().p;if(!pr||pr.as<8||G.fleet.length>=capacity())return;const b=haYeni(pr),h=hrG();G.fleet.push(b);h.sat[pr.m]=T.day;h.n=(h.n||0)+1;h.p=null;G.stats.hurda=(G.stats.hurda||0)+1;G.rep=clamp(G.rep+2,0,100);addXP(120);G.bus=b;G.act=b.id;HB.i=G.fleet.length-1;Snd.cash();save(true);HR2.gitti=1;fadeGo(()=>{ozEnd('hub');HB.i=G.fleet.indexOf(b);setBus(b);if(sur)leaveHub();else hubUI();save(true)})}
 // vazgeçince Demir Dede parça fiyatına geri alır
-function haHurda(){const pr=hrG().p;if(!pr)return;const t=Math.round(pr.al*.45/50)*50;ozCard('Hurdaya geri ver','Demir Dede aracı '+TL(t)+' verip geri alır. Yaptığın işler silinir.',[['Vazgeçtim',()=>{}],['Geri ver',()=>{const h=hrG();if(!h.p)return;money('Hurda aracı geri verdin',t);h.sat[h.p.m]=T.day;h.p=null;HR2.pr=null;save(true);fadeGo(()=>hrCikis(HR2.hb))}]],60)}
+function haHurda(){const pr=hrG().p;if(!pr)return;const t=Math.round(pr.al*.45/50)*50;ozCard('Hurdaya geri ver','Demir Dede aracı '+TL(t)+' verip geri alır. Yaptığın işler silinir.',[['Vazgeçtim',()=>{}],['Geri ver',()=>{const h=hrG();if(!h.p)return;money('Hurda aracı geri verdin',t);h.sat[h.p.m]=T.day;h.p=null;HR2.gitti=1;save(true);fadeGo(()=>hrCikis(HR2.hb))}]],60)}
 // ---------- giriş kapıları: Etkinlikler listesi, açık dünyadaki hurdalık kapısı, kendi dükkânın ----------
 function hrAtGo(){const hb=HYS.hb;HR2.hb=hb;fadeGo(()=>{const o=OZ.o;if(o===hyO)ozEnd();if(!hrG().p){if(hb)toHub();else hrYerine(0);return}ozStart(haO)})}
 // çıkış: garajdan girildiyse garaja, direksiyondan girildiyse koltuğa, kendi arabandan girildiyse arabana, yürürken girildiyse olduğun yere.
