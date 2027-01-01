@@ -1,7 +1,7 @@
 // Gizlilik politikası sayfası: /gizlilik adresinde herkese açık durur. Oyunun yolladığı bilgi değişirse bu metin de değişir.
 const TR = `
 <h1>Gizlilik Politikası</h1>
-<p class="k">Ultimate City Bus Tycoon 3D · Geliştirici: Pusat Games<br>Yürürlük: 31 Aralık 2026</p>
+<p class="k">Ultimate City Bus Tycoon 3D · Geliştirici: Pusat Games<br>Yürürlük: 2 Ocak 2027</p>
 <p>Oyun senden ad, telefon numarası, e-posta, konum izni, rehber ya da kamera istemez. Hesap açılmaz. Google Play sürümü mikrofon da istemez. Web sürümü mikrofonu yalnız sen telsizle ya da yolcuyla konuşmak istersen sorar. Hangi bilginin nereye gittiği aşağıda tek tek yazıyor.</p>
 <h2 class="oz">Kısaca</h2>
 <div class="tb"><table>
@@ -12,9 +12,10 @@ const TR = `
 <tr><td>Online oda: görünen ad, oyundaki yerin</td><td>Birlikte sürmek</td><td>Odadan çıkınca silinir</td></tr>
 <tr><td>Telsiz (yalnız web sürümü): sesin</td><td>Kodlu odada arkadaşınla konuşmak</td><td>Saklanmaz, o an iletilir</td></tr>
 <tr><td>Reklam: IP adresi, reklam kimliği</td><td>Google AdMob’un reklam göstermesi</td><td>Google’ın kurallarına göre</td></tr>
+<tr><td>YouTube: IP adresi, izlediğin video</td><td>Açtığın videoyu YouTube’un oynatması</td><td>Google’ın kurallarına göre</td></tr>
 <tr><td>Satın alma: hangi ürün</td><td>Aldığını sana vermek</td><td>Google Play’de</td></tr>
 </tbody></table></div>
-<p>Bilgini satmayız. Online oda, telsiz, reklam ve hata bildirimi yalnız sen istersen çalışır.</p>
+<p>Bilgini satmayız. Online oda, telsiz, reklam, YouTube ve hata bildirimi yalnız sen istersen çalışır.</p>
 <h2>1. Telefonunda kalanlar</h2>
 <p>İlerlemen, ayarların, şirketine verdiğin ad ve kaptanının görünüşü yalnız telefonunda durur. Telefonunun yedeklemesi açıksa Google bunları kendi hesabına yedekleyebilir. Oyunu silince telefondaki kayıt da silinir.</p>
 <h2>2. Hata ve hız kayıtları</h2>
@@ -31,25 +32,28 @@ const TR = `
 <h2>5. Reklamlar</h2>
 <p>Reklam yalnız sen “İzle” dersen gösterilir; izlemeden de oyunun tamamı oynanır. Reklamları Google AdMob gösterir. Google bunun için IP adresini (yaklaşık konum buradan tahmin edilebilir), reklam kimliğini ve başka cihaz kimliklerini, reklama dokunma gibi etkileşimleri ve uygulamanın çalışma bilgilerini alır; reklam göstermek, ölçmek ve sahteciliği önlemek için kullanır. Yasanın gerektirdiği ülkelerde reklamdan önce iznin sorulur.</p>
 <p>Reklam kimliğini telefonunun ayarlarından sıfırlayabilir ya da silebilirsin. Google’ın açıklaması: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
-<h2>6. Satın alma</h2>
+<h2>6. YouTube</h2>
+<p>Oyunda bir YouTube videosu açarsan video YouTube’un kendi oynatıcısında çalar. O zaman telefonun YouTube’a bağlanır; Google IP adresini, cihaz bilgilerini ve izlediğin videoyu alır, çerez ya da benzeri kayıt kullanabilir ve videoda reklam gösterebilir. Video açmazsan oynatıcı YouTube’a bağlanmaz; yalnız çaldığın şarkıların listesinde kapak resimleri YouTube’dan gelir. Listen telefonunda durur, bize gelmez.</p>
+<p>YouTube’u kullanınca <a href="https://www.youtube.com/t/terms">YouTube Hizmet Şartları</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> geçerlidir.</p>
+<h2>7. Satın alma</h2>
 <p>Ödemeyi Google Play alır. Kart bilgini biz görmeyiz. Google bize yalnız hangi ürünün satın alındığını bildirir.</p>
-<h2>7. Bilgiler kiminle paylaşılır</h2>
+<h2>8. Bilgiler kiminle paylaşılır</h2>
 <p>Bilgilerini satmayız. Sunucularımız Cloudflare’dadır; Cloudflare bilgileri bizim adımıza saklar. Reklamda Google AdMob, ödemede Google Play yer alır. Yasa zorunlu tutarsa yetkili makama bilgi verilir. Bu şirketlerin sunucuları Türkiye dışında olabilir.</p>
-<h2>8. Güvenlik</h2>
+<h2>9. Güvenlik</h2>
 <p>Oyunla sunucularımız arasındaki bağlantı şifrelidir. Kayıtlara yalnız geliştirici ulaşır.</p>
-<h2>9. Çocuklar</h2>
+<h2>10. Çocuklar</h2>
 <p>Oyun 13 yaş ve üzeri içindir. 13 yaşından küçük birinin bilgisinin bize geldiğini öğrenirsek sileriz. Anne ve babalar aşağıdaki adrese yazabilir.</p>
-<h2>10. Hakların</h2>
+<h2>11. Hakların</h2>
 <p>Bizde hangi bilginin olduğunu sorabilir, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine karşı çıkabilirsin (6698 sayılı Kanun’un 11. maddesi ve GDPR). Bize e-posta yaz, en geç 30 gün içinde yanıtlarız. Hata kayıtları seni tanıtmadığı için hangisinin sana ait olduğunu bulmamız gerekir; telefon modelini ve yaklaşık tarihi de yaz.</p>
 <p>Hata kayıtlarını oyunu çalışır tutmak için (meşru menfaat), internetten oynamayı senin isteğinle, reklamları gereken ülkelerde iznine dayanarak işleriz.</p>
-<h2>11. Değişiklikler</h2>
+<h2>12. Değişiklikler</h2>
 <p>Bu metin değişirse yukarıdaki tarih yenilenir. Önemli bir değişiklik olursa oyunda haber veririz.</p>
-<h2>12. İletişim</h2>
+<h2>13. İletişim</h2>
 <p>Pusat Games · <a href="mailto:pusatgames.studio@gmail.com">pusatgames.studio@gmail.com</a></p>`;
 
 const EN = `
 <h1>Privacy Policy</h1>
-<p class="k">Ultimate City Bus Tycoon 3D · Developer: Pusat Games<br>Effective: 31 December 2026</p>
+<p class="k">Ultimate City Bus Tycoon 3D · Developer: Pusat Games<br>Effective: 2 January 2027</p>
 <p>The game does not ask for your name, phone number, email, location permission, contacts or camera. There is no account. The Google Play version does not ask for the microphone either. The web version asks for it only if you choose to talk on the room radio or to a passenger. Below is exactly what goes where.</p>
 <h2 class="oz">In short</h2>
 <div class="tb"><table>
@@ -60,9 +64,10 @@ const EN = `
 <tr><td>Online room: display name, position in the game</td><td>To drive together</td><td>Erased when you leave</td></tr>
 <tr><td>Room radio (web version only): your voice</td><td>To talk with friends in a room with a code</td><td>Not stored, passed on live</td></tr>
 <tr><td>Ads: IP address, advertising ID</td><td>So Google AdMob can show an ad</td><td>Under Google’s rules</td></tr>
+<tr><td>YouTube: IP address, the video you watch</td><td>So YouTube can play the video you open</td><td>Under Google’s rules</td></tr>
 <tr><td>Purchases: which product</td><td>To give you what you bought</td><td>On Google Play</td></tr>
 </tbody></table></div>
-<p>We do not sell your information. Online rooms, the room radio, ads and problem reports work only if you choose them.</p>
+<p>We do not sell your information. Online rooms, the room radio, ads, YouTube and problem reports work only if you choose them.</p>
 <h2>1. What stays on your phone</h2>
 <p>Your progress, settings, company name and the look of your driver stay on your phone only. If backup is switched on, Google may back them up to your own account. Deleting the game deletes the copy on the phone.</p>
 <h2>2. Error and speed logs</h2>
@@ -79,20 +84,23 @@ const EN = `
 <h2>5. Ads</h2>
 <p>An ad is shown only if you choose to watch it; the whole game can be played without ads. Ads are provided by Google AdMob. For this, Google receives your IP address (which can be used to estimate a general location), advertising ID and other device identifiers, interactions such as taps on an ad, and diagnostic information about the app, and uses them to show and measure ads and prevent fraud. Where the law requires it, you are asked for consent before an ad.</p>
 <p>You can reset or delete your advertising ID in your phone settings. More from Google: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
-<h2>6. Purchases</h2>
+<h2>6. YouTube</h2>
+<p>If you open a YouTube video in the game, it plays in YouTube’s own player. Your phone then connects to YouTube; Google receives your IP address, device information and the video you watch, may use cookies or similar storage, and may show ads in the video. If you do not open a video, the player does not connect to YouTube; only the cover pictures in your list of played songs come from YouTube. The list stays on your phone and is not sent to us.</p>
+<p>When you use YouTube, the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> apply.</p>
+<h2>7. Purchases</h2>
 <p>Google Play handles payment. We never see your card details. Google only tells us which product was bought.</p>
-<h2>7. Who receives the information</h2>
+<h2>8. Who receives the information</h2>
 <p>We do not sell your information. Our servers run on Cloudflare, which stores the information on our behalf. Google AdMob is involved in ads and Google Play in payments. Information is given to authorities if the law requires it. The servers of these companies may be outside your country.</p>
-<h2>8. Security</h2>
+<h2>9. Security</h2>
 <p>The connection between the game and our servers is encrypted. Only the developer can access the logs.</p>
-<h2>9. Children</h2>
+<h2>10. Children</h2>
 <p>The game is for ages 13 and over. If we learn that we have received information from a child under 13, we delete it. Parents can write to the address below.</p>
-<h2>10. Your rights</h2>
+<h2>11. Your rights</h2>
 <p>You can ask what information we hold, ask for it to be corrected or deleted, and object to its use (GDPR and Turkish Law No. 6698). Write to us by email; we answer within 30 days. As error logs do not identify you, please include your phone model and the approximate date so that we can find yours.</p>
 <p>We process error logs to keep the game working (legitimate interest), online play at your request, and ads based on your consent where required.</p>
-<h2>11. Changes</h2>
+<h2>12. Changes</h2>
 <p>If this text changes, the date above is updated. We announce important changes in the game.</p>
-<h2>12. Contact</h2>
+<h2>13. Contact</h2>
 <p>Pusat Games · <a href="mailto:pusatgames.studio@gmail.com">pusatgames.studio@gmail.com</a></p>`;
 
 export const GIZLILIK = `<!DOCTYPE html>
