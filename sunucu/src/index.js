@@ -4,6 +4,7 @@
 // ayrıca D1'de hata ve hız kayıtları (45 gün) ile oyuncuların yazdığı bildirimler (180 gün).
 import { DurableObject } from 'cloudflare:workers';
 import { GIZLILIK } from './gizlilik.js';
+import { hafta } from './hafta.js';
 
 const SURUM = 1;
 const UYGULAMA = 'appassets.androidplatform.net';
@@ -89,6 +90,14 @@ export default {
     if (yol === '/gunluk' || yol === '/bildir') {
       let y;
       if (req.method !== 'POST') y = yanit({ hata: 'yol' }, 404); else try { y = await gunluk(req, env, yol) } catch (e) { y = yanit({ hata: 'sunucu' }, 500) }
+      const h = new Headers(y.headers); for (const [a, b] of Object.entries(basliklar(k))) h.set(a, b);
+      return new Response(y.body, { status: y.status, headers: h });
+    }
+    if (yol === '/hafta') {
+      let y;
+      if (req.method !== 'POST') y = yanit({ hata: 'yol' }, 404);
+      else if (!gnPay(req.headers.get('CF-Connecting-IP') || '', 'h', 400, 3600)) y = yanit({ hata: 'cok' }, 429);
+      else try { const ham = await req.text(); let g = null; if (ham.length < 1500) try { g = JSON.parse(ham) } catch (e) {} const [o, st] = g && typeof g === 'object' ? await hafta(g, env) : [{ hata: 'bicim' }, 400]; y = yanit(o, st) } catch (e) { y = yanit({ hata: 'sunucu' }, 500) }
       const h = new Headers(y.headers); for (const [a, b] of Object.entries(basliklar(k))) h.set(a, b);
       return new Response(y.body, { status: y.status, headers: h });
     }

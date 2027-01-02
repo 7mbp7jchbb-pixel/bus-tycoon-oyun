@@ -10,12 +10,13 @@ const TR = `
 <tr><td>Hata ve hız kaydı: telefon modeli, kare hızı</td><td>Donmayı düzeltmek</td><td>45 gün. Kapatabilirsin.</td></tr>
 <tr><td>Hata bildirimi: mesajın, ekran resmi</td><td>Sorununu çözmek</td><td>En çok 180 gün</td></tr>
 <tr><td>Online oda: görünen ad, oyundaki yerin</td><td>Birlikte sürmek</td><td>Odadan çıkınca silinir</td></tr>
+<tr><td>Haftanın kaptanları: seçtiğin ad, haftalık üç sayın</td><td>Sıralama listesi</td><td>En çok üç hafta. İstediğin an silersin.</td></tr>
 <tr><td>Telsiz (yalnız web sürümü): sesin</td><td>Kodlu odada arkadaşınla konuşmak</td><td>Saklanmaz, o an iletilir</td></tr>
 <tr><td>Reklam: IP adresi, reklam kimliği</td><td>Google AdMob’un reklam göstermesi</td><td>Google’ın kurallarına göre</td></tr>
 <tr><td>YouTube: IP adresi, izlediğin video</td><td>Açtığın videoyu YouTube’un oynatması</td><td>Google’ın kurallarına göre</td></tr>
 <tr><td>Satın alma: hangi ürün</td><td>Aldığını sana vermek</td><td>Google Play’de</td></tr>
 </tbody></table></div>
-<p>Bilgini satmayız. Online oda, telsiz, reklam, YouTube ve hata bildirimi yalnız sen istersen çalışır.</p>
+<p>Bilgini satmayız. Online oda, sıralama, telsiz, reklam, YouTube ve hata bildirimi yalnız sen istersen çalışır.</p>
 <h2>1. Telefonunda kalanlar</h2>
 <p>İlerlemen, ayarların, şirketine verdiğin ad ve kaptanının görünüşü yalnız telefonunda durur. Telefonunun yedeklemesi açıksa Google bunları kendi hesabına yedekleyebilir. Oyunu silince telefondaki kayıt da silinir.</p>
 <h2>2. Hata ve hız kayıtları</h2>
@@ -28,6 +29,7 @@ const TR = `
 <p>Yalnız sen bir odaya girersen çalışır. Odadaki oyunculara seçtiğin görünen ad, şirketinin ve hattının adı, seviyen, aracının görünüşü ve oyundaki yerin gider. Yazışma yoktur. Bu bilgiler saklanmaz, odadan çıkınca silinir.</p>
 <p><b>Telsiz.</b> Web sürümünde, yalnız kodla girilen odalarda çalışır. Telsiz düğmesini açık tuttuğun sürece sesin sunucumuzdan geçip o an aynı odada olan oyunculara canlı gider. Sesi kaydetmeyiz, dinlemeyiz, yazıya çevirmeyiz. Düğmeyi bırakınca ses gitmez. Telsizi oda sayfasından kapatabilirsin; gizlediğin oyuncunun sesini de duymazsın. Açık sunucularda ve Google Play sürümünde telsiz yoktur.</p>
 <p><b>Yolcuyla konuşma.</b> Web sürümünde “Bas konuş” düğmesi telefonunun kendi konuşma tanımasını kullanır. Bu ses bize gelmez; telefonunu ya da tarayıcını yapan şirketin (Apple ya da Google) kurallarına göre işlenir.</p>
+<p><b>Haftanın kaptanları.</b> Yalnız listeye kendin katılırsan çalışır. Yazdığın ad ile o hafta taşıdığın yolcu, kusursuz sefer ve dolmuş yolcusu sayısı sunucumuzda saklanır; listeye giren ad ve sayıları bütün oyuncular görür. Gerçek adını yazma. Satırın, aşağıda anlatılan rastgele numaranın geri çevrilemeyen koduna bağlıdır. Kayıtlar en geç üç hafta sonra silinir. Hemen silmek için listenin altındaki “Ayrıl ve sil” düğmesine bas. Uygunsuz bir adı bildirirsen yalnız hangi adın bildirildiği ve kısa kodun en çok üç hafta tutulur. Listeye katılmadan sayfayı açarsan yalnız listeyi getirmek için bağlanılır, hiçbir şey saklanmaz.</p>
 <p>Kötüye kullanımı önlemek için oyun telefonunda rastgele bir numara üretir. Sunucu bunu geri çevrilemeyen kısa bir koda dönüştürür. Bir oyuncu şikâyet edilirse görünen adı, bu kod ve tarih saklanır (en çok son 100 şikâyet). Odalardan uzaklaştırılan oyuncunun kodu süresi dolana kadar, en çok bir yıl tutulur.</p>
 <h2>5. Reklamlar</h2>
 <p>Reklam yalnız sen “İzle” dersen gösterilir; izlemeden de oyunun tamamı oynanır. Reklamları Google AdMob gösterir. Google bunun için IP adresini (yaklaşık konum buradan tahmin edilebilir), reklam kimliğini ve başka cihaz kimliklerini, reklama dokunma gibi etkileşimleri ve uygulamanın çalışma bilgilerini alır; reklam göstermek, ölçmek ve sahteciliği önlemek için kullanır. Yasanın gerektirdiği ülkelerde reklamdan önce iznin sorulur.</p>
@@ -62,12 +64,13 @@ const EN = `
 <tr><td>Error and speed log: phone model, frame rate</td><td>To fix freezes</td><td>45 days. You can switch it off.</td></tr>
 <tr><td>Problem report: your message, screenshot</td><td>To solve your problem</td><td>180 days at most</td></tr>
 <tr><td>Online room: display name, position in the game</td><td>To drive together</td><td>Erased when you leave</td></tr>
+<tr><td>Captains of the week: the name you choose, three weekly numbers</td><td>The ranking list</td><td>Three weeks at most. You can delete it any time.</td></tr>
 <tr><td>Room radio (web version only): your voice</td><td>To talk with friends in a room with a code</td><td>Not stored, passed on live</td></tr>
 <tr><td>Ads: IP address, advertising ID</td><td>So Google AdMob can show an ad</td><td>Under Google’s rules</td></tr>
 <tr><td>YouTube: IP address, the video you watch</td><td>So YouTube can play the video you open</td><td>Under Google’s rules</td></tr>
 <tr><td>Purchases: which product</td><td>To give you what you bought</td><td>On Google Play</td></tr>
 </tbody></table></div>
-<p>We do not sell your information. Online rooms, the room radio, ads, YouTube and problem reports work only if you choose them.</p>
+<p>We do not sell your information. Online rooms, the ranking, the room radio, ads, YouTube and problem reports work only if you choose them.</p>
 <h2>1. What stays on your phone</h2>
 <p>Your progress, settings, company name and the look of your driver stay on your phone only. If backup is switched on, Google may back them up to your own account. Deleting the game deletes the copy on the phone.</p>
 <h2>2. Error and speed logs</h2>
@@ -80,6 +83,7 @@ const EN = `
 <p>This works only if you enter a room. Players in the room receive the display name you chose, your company and route name, your level, the look of your vehicle and your position in the game. There is no text chat. This information is not stored and is erased when you leave the room.</p>
 <p><b>Room radio.</b> It works in the web version and only in rooms entered with a code. While the radio button is on, your voice passes through our server live to the players who are in the same room at that moment. We do not record it, listen to it or turn it into text. When you let go of the button, no sound is sent. You can switch the radio off on the room page, and you do not hear players you have hidden. There is no radio on the public servers or in the Google Play version.</p>
 <p><b>Talking to passengers.</b> In the web version the “Hold to talk” button uses your phone’s own speech recognition. That sound does not reach us; it is handled under the rules of the company that makes your phone or browser (Apple or Google).</p>
+<p><b>Captains of the week.</b> This works only if you join the list yourself. The name you write and your numbers for that week (passengers carried, perfect trips, dolmuş passengers) are stored on our server; names and numbers that reach the list are visible to all players. Do not write your real name. Your entry is tied to an irreversible code made from the random number described below. Entries are deleted after three weeks at the latest. To delete yours at once, press “Leave and delete” under the list. If you report an unsuitable name, only which name was reported and your short code are kept, for three weeks at most. If you open the page without joining, the game connects only to fetch the list and nothing is stored.</p>
 <p>To prevent abuse, the game creates a random number on your phone. The server turns it into a short code that cannot be reversed. If a player is reported, the display name, this code and the date are kept (the last 100 reports at most). The code of a player removed from rooms is kept until the removal ends, one year at most.</p>
 <h2>5. Ads</h2>
 <p>An ad is shown only if you choose to watch it; the whole game can be played without ads. Ads are provided by Google AdMob. For this, Google receives your IP address (which can be used to estimate a general location), advertising ID and other device identifiers, interactions such as taps on an ad, and diagnostic information about the app, and uses them to show and measure ads and prevent fraud. Where the law requires it, you are asked for consent before an ad.</p>
